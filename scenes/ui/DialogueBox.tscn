@@ -1,0 +1,43 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/dialogue_box.gd" id="1"]
+
+[node name="DialogueBox" type="CanvasLayer"]
+script = ExtResource("1")
+
+[node name="Root" type="Control" parent="."]
+mouse_filter = 2
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Root"]
+mouse_filter = 2
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -160.0
+offset_right = -20.0
+offset_bottom = -20.0
+
+[node name="Margin" type="MarginContainer" parent="Root/Panel"]
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="Root/Panel/Margin"]
+mouse_filter = 2
+
+[node name="SpeakerLabel" type="Label" parent="Root/Panel/Margin/VBox"]
+mouse_filter = 2
+theme_override_font_sizes/font_size = 20
+text = "Speaker"
+
+[node name="TextLabel" type="Label" parent="Root/Panel/Margin/VBox"]
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+text = "Dialogue text."

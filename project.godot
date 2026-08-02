@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 
 GameManager="*res://autoload/GameManager.gd"
 GameData="*res://autoload/GameData.gd"
+DialogueManager="*res://autoload/DialogueManager.gd"
 
 [rendering]
 
