@@ -85,7 +85,7 @@ func initialize_stats() -> void:
 
 # ── HP ─────────────────────────────────────────
 func take_damage(amount: int) -> void:
-    _remove_status_if_present("sleep")  # Sleep breaks on damage
+    _remove_status_if_present("sleep")  # Sleep breaks immediately on damage
     var old = current_hp
     current_hp = max(0, current_hp - max(1, amount))
     hp_changed.emit(old, current_hp)
@@ -99,8 +99,10 @@ func heal(amount: int) -> void:
     hp_changed.emit(old, current_hp)
 
 func revive(hp_pct: float = 0.25) -> void:
+    var old = current_hp
     is_downed = false
     current_hp = max(1, int(max_hp * hp_pct))
+    hp_changed.emit(old, current_hp)
     unit_revived.emit(current_hp)
 
 # ── GRIT ───────────────────────────────────────
@@ -133,12 +135,23 @@ func is_in_morale_crisis() -> bool:
 
 # ── Turn Methods ───────────────────────────────────────────
 func start_turn() -> void:
+    # Capture restrictions before ticking durations so a one-turn status
+    # still blocks the turn on which it expires.
+    var action_prevented = _status_prevents_action()
+    var movement_prevented = _status_prevents_movement()
+
     has_moved_this_turn = false
     has_acted_this_turn = false
     movement_remaining = mov
     restore_grit(get_grit_recovery_rate())
     _tick_status_effects()
     _tick_ability_cooldowns()
+
+    if action_prevented:
+        has_acted_this_turn = true
+    if movement_prevented:
+        movement_remaining = 0
+
     if recruitment_immune_turns > 0:
         recruitment_immune_turns -= 1
     turn_started.emit()
@@ -151,14 +164,14 @@ func end_turn() -> void:
 func can_act() -> bool:
     if is_downed or is_surrendered:
         return false
-    if _has_status("stagger") or _has_status("stun"):
+    if _status_prevents_action():
         return false
     return not has_acted_this_turn
 
 func can_move() -> bool:
     if is_downed or is_surrendered:
         return false
-    if _has_status("stun"):
+    if _status_prevents_movement():
         return false
     return movement_remaining > 0
 
@@ -190,10 +203,24 @@ func _has_status(effect_id: String) -> bool:
             return true
     return false
 
+func _status_prevents_action() -> bool:
+    for effect in active_status_effects:
+        if effect.prevents_action:
+            return true
+    return false
+
+func _status_prevents_movement() -> bool:
+    for effect in active_status_effects:
+        if effect.prevents_movement:
+            return true
+    return false
+
 func _remove_status_if_present(effect_id: String) -> void:
     for effect in active_status_effects:
         if effect.effect_id == effect_id:
-            effect.duration = 0
+            effect.on_remove(self)
+            active_status_effects.erase(effect)
+            status_removed.emit(effect)
             return
 
 # ── Ability Methods ────────────────────────────────────────
