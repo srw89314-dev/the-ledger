@@ -78,6 +78,7 @@ static func create(effect_id: String, duration: int = -1) -> StatusEffect:
             # Sleep breaks on damage — handled in BattleUnit.take_damage()
         _:
             push_warning("Unknown status effect: " + effect_id)
+            return null
     if duration > 0:
         effect.duration = duration  # Override default duration if specified
     return effect
