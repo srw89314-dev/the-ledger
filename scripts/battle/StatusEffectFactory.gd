@@ -62,7 +62,7 @@ static func create(effect_id: String, duration: int = -1) -> StatusEffect:
         "concealed":
             effect.display_name = "Concealed"
             effect.duration = 3
-            effect.stat_modifiers = {"heat": -3}
+            effect.stat_modifiers = {"heat_value": -3}
             effect.icon_id = "icon_concealed"
         "boosted":
             effect.display_name = "Boosted"
