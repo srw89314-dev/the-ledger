@@ -225,11 +225,13 @@ func _remove_status_if_present(effect_id: String) -> void:
 
 # ── Ability Methods ────────────────────────────────────────
 func is_ability_ready(ability: Ability) -> bool:
+    if is_downed or is_surrendered:
+        return false
+    if ability.ability_type != "reaction" and not can_act():
+        return false
     if current_grit < ability.grit_cost:
         return false
     if ability_cooldowns.has(ability.ability_id):
-        return false
-    if has_acted_this_turn and ability.ability_type != "reaction":
         return false
     return true
 
