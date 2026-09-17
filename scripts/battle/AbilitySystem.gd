@@ -46,11 +46,15 @@ static func _get_targets(user, ability, primary, grid, all_units) -> Array:
 
             var radius = 2 if ability.area_type == "area_2" else 3
             for candidate in all_units:
-                if candidate is BattleUnit                         and candidate.grid_position.distance_to(center) <= radius                         and _valid(user, ability, candidate):
+                if not candidate is BattleUnit:
+                    continue
+                if candidate.grid_position.distance_to(center) <= radius                         and _valid(user, ability, candidate):
                     out.append(candidate)
         "adjacent_all":
             for candidate in all_units:
-                if candidate is BattleUnit                         and user.grid_position.distance_to(candidate.grid_position) == 1                         and _valid(user, ability, candidate):
+                if not candidate is BattleUnit:
+                    continue
+                if user.grid_position.distance_to(candidate.grid_position) == 1                         and _valid(user, ability, candidate):
                     out.append(candidate)
     return out
 
@@ -88,14 +92,17 @@ static func _apply(user: BattleUnit, ability: Ability,
             target.restore_grit(ability.base_power)
         "status":
             if ability.status_effect_id != "":
-                target.apply_status(StatusEffectFactory.create(
-                    ability.status_effect_id, ability.status_duration))
+                _apply_status(target, ability.status_effect_id, ability.status_duration)
 
     # Secondary status (e.g. damage ability that also staggers)
     if ability.effect_type == "damage" and ability.status_effect_id != "":
-        target.apply_status(StatusEffectFactory.create(
-            ability.status_effect_id, ability.status_duration))
+        _apply_status(target, ability.status_effect_id, ability.status_duration)
     return r
+
+static func _apply_status(target: BattleUnit, effect_id: String, duration: int) -> void:
+    var effect = StatusEffectFactory.create(effect_id, duration)
+    if effect != null:
+        target.apply_status(effect)
 
 static func _hit(user, target, ability, grid) -> bool:
     # Blind already changes the unit's Aim through its status modifier.
