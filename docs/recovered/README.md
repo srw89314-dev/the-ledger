@@ -19,3 +19,7 @@ The older recovered BattleUnit, AbilitySystem, and status-effect code predates f
 ## Source archive
 
 The complete source archive supplied for this recovery was `files2.zip`. The earlier `files.zip` was verified as an exact subset.
+
+## Godot import safety
+
+Recovered GDScript snapshots use the extension `.gd.txt`. This is intentional: it preserves the source while preventing Godot from importing duplicate `class_name` declarations as live project scripts.
