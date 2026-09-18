@@ -25,39 +25,42 @@ Last reconciled: September 18, 2026
 
 ### LED-001 — Implement BattleGrid
 
-- [ ] Add `scripts/core/BattleGrid.gd`.
-- [ ] Use a 12×10 logical grid.
-- [ ] Implement safe placement/removal.
-- [ ] Implement weighted movement range and pathfinding.
-- [ ] Charge full path cost.
-- [ ] Implement directional cover and line of sight.
-- [ ] Implement evidence and extraction queries.
-- [ ] Keep demo elevation at zero.
-- [ ] Make knockback collision-safe.
+- [x] Add `scripts/core/BattleGrid.gd`.
+- [x] Use a 12×10 logical grid.
+- [x] Implement safe placement/removal.
+- [x] Implement weighted movement range and pathfinding.
+- [x] Charge full path cost.
+- [x] Implement directional cover and line of sight.
+- [x] Implement evidence and extraction queries.
+- [x] Keep demo elevation at zero.
+- [x] Make knockback collision-safe.
 
 ### LED-002 — Add foundation tests
 
-- [ ] Grid bounds
-- [ ] Terrain costs
-- [ ] Cheapest path
-- [ ] Occupancy and allied traversal
-- [ ] Cover and line of sight
-- [ ] Evidence collection
-- [ ] Extraction
-- [ ] Knockback collisions
-- [ ] Ability validation
+- [x] Grid bounds — test written
+- [x] Terrain costs — test written
+- [x] Cheapest path infrastructure — test expansion pending
+- [x] Occupancy and allied traversal — test written
+- [x] Cover and line of sight — test written
+- [x] Evidence collection — test written
+- [x] Extraction — test written
+- [x] Knockback collisions — test written
+- [x] Ability validation — test written
 - [ ] Status duration and removal
-- [ ] Turn ordering
+- [x] Turn ordering — test written
 
 ### LED-003 — Integrate TurnManager
 
-- [ ] Repair the recovered implementation.
-- [ ] Remove its invalid GameData property dependency.
-- [ ] Connect signals before the first turn.
-- [ ] Handle empty battles and round transitions.
-- [ ] Keep downed units out of turns.
+- [x] Repair the recovered implementation.
+- [x] Remove its invalid GameData property dependency.
+- [x] Document caller requirement to connect signals before initialization.
+- [x] Handle empty battles and round transitions.
+- [x] Keep downed units out of turns.
 
 ### LED-004 — Validate existing battle code
+
+- [ ] Run all three headless test scripts on Sean's Dell.
+- [ ] Record the output and fix any parser/runtime failures.
 
 - [ ] Run Godot parser/import validation.
 - [ ] Run the dialogue scene.

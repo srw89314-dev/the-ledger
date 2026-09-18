@@ -23,6 +23,7 @@ func initialize(units: Array) -> void:
 	current_index = 0
 
 	if turn_order.is_empty():
+		current_index = -1
 		battle_exhausted.emit()
 		return
 
