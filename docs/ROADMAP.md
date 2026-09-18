@@ -1,0 +1,104 @@
+# The Ledger — Demo Development Roadmap
+
+## Milestone 0 — Recovery and authority
+
+- [x] Preserve recovered plans and code snapshots.
+- [x] Establish the authoritative game foundation.
+- [x] Define Demo 1 scope.
+- [x] Define battle and grid rules.
+- [x] Record known and unknown story material.
+- [x] Replace misleading repository guidance.
+- [x] Create an accurate backlog and README.
+
+**Gate:** The project has one documented source of truth.
+
+## Milestone 1 — Technical foundation
+
+- [ ] Implement BattleGrid from the authoritative specification.
+- [ ] Add grid rule tests.
+- [ ] Integrate TurnManager.
+- [ ] Add turn-order tests.
+- [ ] Complete range and line-of-sight validation.
+- [ ] Validate current ability and status systems in Godot.
+- [ ] Resolve all parser/runtime errors.
+
+**Gate:** Units can be placed, moved, targeted, affected, and advanced through turns reliably.
+
+## Milestone 2 — Gray-box battle
+
+- [ ] Create the isometric 12×10 BattleGrid scene.
+- [ ] Create reusable BattleUnit scene.
+- [ ] Create BattleScene.
+- [ ] Add camera and grid-to-screen conversion.
+- [ ] Spawn Knox, Vic, Dom, and test enemies.
+- [ ] Highlight movement destinations.
+- [ ] Implement click-to-move.
+- [ ] Implement basic attacks.
+- [ ] Implement action menu and basic HUD.
+- [ ] Add reliable simplified enemy turns.
+
+**Gate:** Several complete rounds can be played with placeholder graphics.
+
+## Milestone 3 — Ledger identity
+
+- [ ] Add evidence locations and interaction.
+- [ ] Add extraction.
+- [ ] Add objective tracking.
+- [ ] Add evidence-based victory and failure.
+- [ ] Add minimal CODE/morale behavior.
+- [ ] Add surrender/recruitment only if stable enough for Demo 1.
+- [ ] Add results that separate objective success from combat performance.
+
+**Gate:** The mission can be won without defeating every enemy.
+
+## Milestone 4 — Data-driven content
+
+- [ ] Add unit Resource schemas and instances.
+- [ ] Add ability Resource instances.
+- [ ] Add mission and faction schemas.
+- [ ] Remove demo statistics and positions from scene code.
+- [ ] Give each crew member two documented abilities.
+- [ ] Validate resource loading.
+
+**Gate:** New units, abilities, and missions can be added without rewriting BattleScene.
+
+## Milestone 5 — Complete demo flow
+
+- [ ] Main menu
+- [ ] Pre-mission dialogue
+- [ ] Tactical mission
+- [ ] Mission results
+- [ ] Outcome-aware post-mission dialogue
+- [ ] End-of-demo screen
+- [ ] Retry, replay, and quit paths
+- [ ] Pause and basic settings
+
+**Gate:** The entire demo runs from launch to ending outside the editor.
+
+## Milestone 6 — Presentation and accessibility
+
+- [ ] Replace critical placeholder art.
+- [ ] Add readable cover/evidence/extraction visuals.
+- [ ] Add animation and combat feedback.
+- [ ] Add sound and music.
+- [ ] Add optional voice playback after text flow is stable.
+- [ ] Add controller support and remapping.
+- [ ] Add text, volume, flashing, and screen-shake options.
+
+**Gate:** Presentation improves a stable game rather than hiding incomplete gameplay.
+
+## Milestone 7 — Validation and release
+
+- [ ] Three consecutive clean full-demo runs.
+- [ ] Windows export.
+- [ ] Test on Sean's Dell.
+- [ ] Trusted-circle playtest.
+- [ ] Resolve critical bugs and confusion.
+- [ ] Package an itch.io demo.
+- [ ] Evaluate interest before Steamworks.
+
+**Gate:** A first-time player can download, understand, complete, and replay the demo.
+
+## Netlify
+
+Netlify is not required for the Godot desktop demo. It may be evaluated later for a Ledger website or browser export.

@@ -1,109 +1,124 @@
-# The Ledger Development Backlog
+# The Ledger — Development Backlog
 
-This is the implementation backlog for the Godot game project.
+Last reconciled: September 18, 2026
 
-## Project boundary
+## Working rules
 
-- The Ledger is a standalone Godot project.
-- Netlify is not part of this project and must not be used for builds, previews, hosting, or deployment.
-- Completed work is committed directly to `master` at the creative director's request.
-- Design-dependent systems must follow the existing design documents rather than invented mechanics.
+- Completed work is committed to `master` at Sean's request.
+- Current design lives in `docs/design/`.
+- Recovered files are historical sources and must be reconciled before use.
+- Netlify is not used for the current desktop build.
 
-## P0 — Stabilize the foundation
+## Completed recovery work
 
-- [ ] **LED-001 — Run a Godot 4.7 baseline audit**
-  - Project opens without parser errors.
-  - Main scene launches without runtime errors.
-- [ ] **LED-002 — Build BattleGrid from its design specification**
-  - Coordinates, bounds, occupancy, neighbors, distance, cover, and elevation are available.
-  - AbilitySystem no longer references a missing class.
-- [ ] **LED-003 — Repair ability execution**
-  - Readiness is checked before costs are paid.
-  - Invalid or empty target selections do not consume Grit.
-  - Damage, healing, and Code-damage results are reported accurately.
-- [ ] **LED-004 — Implement ability targeting rules**
-  - Minimum/maximum range, line of sight, area shapes, and supported target types are enforced.
-- [ ] **LED-005 — Repair status effects**
-  - Action and movement restrictions use status properties consistently.
-  - Sleep breaks immediately on damage.
-  - Blind and Concealed apply the intended modifiers once.
-  - Status duration timing is verified in Godot.
-  - Unknown status IDs are rejected safely.
-- [ ] **LED-006 — Improve BattleUnit state handling**
-  - Healing, revival, downed state, and UI-facing signals remain synchronized.
-- [ ] **LED-007 — Add battle-system tests**
-  - Unit, ability, status, cooldown, recruitment, and grid rules have repeatable checks.
-- [ ] **LED-008 — Add project documentation**
-  - README covers the concept, setup, controls, current state, and testing.
-- [ ] **LED-009 — Preserve design documentation**
-  - Relevant approved design excerpts are stored under `docs/design/`.
+- [x] Preserve the recovered demo plan, roadmap, tasks, and code snapshots.
+- [x] Verify that the smaller archive is an exact subset of the complete archive.
+- [x] Establish the game foundation.
+- [x] Establish Demo 1 scope.
+- [x] Establish BattleGrid rules.
+- [x] Establish battle-system rules.
+- [x] Record confirmed and unknown story material.
+- [x] Correct the repository guidance.
+- [x] Create the development roadmap.
 
-## P1 — First playable battle
+## Current sprint — playable foundation
 
-- [ ] **LED-010 — Create a basic battle scene**
-- [ ] **LED-011 — Create reusable unit scenes**
-- [ ] **LED-012 — Implement grid movement and pathfinding**
-- [ ] **LED-013 — Implement turn management**
-- [ ] **LED-014 — Build ability-selection and targeting controls**
-- [ ] **LED-015 — Build the battle HUD**
-- [ ] **LED-016 — Implement basic enemy AI**
-- [ ] **LED-017 — Create an evidence-focused mission objective**
-- [ ] **LED-018 — Implement victory and failure states**
-- [ ] **LED-019 — Connect dialogue to battle**
-- [ ] **LED-020 — Create a mission-results screen**
-- [ ] **LED-021 — Complete one end-to-end vertical-slice mission**
+### LED-001 — Implement BattleGrid
 
-## P2 — Identity and progression systems
+- [ ] Add `scripts/core/BattleGrid.gd`.
+- [ ] Use a 12×10 logical grid.
+- [ ] Implement safe placement/removal.
+- [ ] Implement weighted movement range and pathfinding.
+- [ ] Charge full path cost.
+- [ ] Implement directional cover and line of sight.
+- [ ] Implement evidence and extraction queries.
+- [ ] Keep demo elevation at zero.
+- [ ] Make knockback collision-safe.
 
-- [ ] **LED-022 — Formalize Code and morale mechanics**
-- [ ] **LED-023 — Implement surrender and recruitment**
-- [ ] **LED-024 — Implement evidence collection and exposure progress**
-- [ ] **LED-025 — Implement Heat and consequences**
-- [ ] **LED-026 — Complete cover and elevation rules**
-- [ ] **LED-027 — Add faction relationships**
-- [ ] **LED-028 — Create data-driven unit resources**
-- [ ] **LED-029 — Create data-driven ability resources**
-- [ ] **LED-030 — Create data-driven mission resources**
-- [ ] **LED-031 — Implement weapons, fits, and belt items**
-- [ ] **LED-032 — Implement roles and progression**
-- [ ] **LED-033 — Implement crew management**
-- [ ] **LED-034 — Implement mission scoring without kill-count dependence**
-- [ ] **LED-035 — Implement saving, loading, and version-safe save data**
+### LED-002 — Add foundation tests
 
-## P3 — Player experience
+- [ ] Grid bounds
+- [ ] Terrain costs
+- [ ] Cheapest path
+- [ ] Occupancy and allied traversal
+- [ ] Cover and line of sight
+- [ ] Evidence collection
+- [ ] Extraction
+- [ ] Knockback collisions
+- [ ] Ability validation
+- [ ] Status duration and removal
+- [ ] Turn ordering
 
-- [ ] Title screen and main menu
-- [ ] Mission selection
-- [ ] Crew and equipment screens
-- [ ] Improved dialogue presentation
-- [ ] Character portraits and animations
-- [ ] Environment and UI artwork
-- [ ] Music and sound effects
-- [ ] Keyboard, mouse, and controller support
-- [ ] Remappable controls
-- [ ] Text-size and accessibility options
-- [ ] Tutorial and onboarding
-- [ ] Settings, pause, and confirmation screens
+### LED-003 — Integrate TurnManager
 
-## P4 — Quality and desktop release preparation
+- [ ] Repair the recovered implementation.
+- [ ] Remove its invalid GameData property dependency.
+- [ ] Connect signals before the first turn.
+- [ ] Handle empty battles and round transitions.
+- [ ] Keep downed units out of turns.
 
-- [ ] Automated regression suite
-- [ ] Headless Godot validation
-- [ ] Optional GitHub Actions checks
-- [ ] Performance profiling
-- [ ] Resolution and window-mode testing
-- [ ] Save-file recovery
-- [ ] Error logging
-- [ ] Godot desktop export configuration
-- [ ] Credits and asset-license tracking
-- [ ] Playtest checklist
-- [ ] Demo packaging
+### LED-004 — Validate existing battle code
 
-## Current implementation order
+- [ ] Run Godot parser/import validation.
+- [ ] Run the dialogue scene.
+- [ ] Exercise BattleUnit and status effects.
+- [ ] Exercise AbilitySystem with the completed grid.
+- [ ] Fix errors before beginning visual battle work.
 
-1. Fix safe, design-independent defects in AbilitySystem, BattleUnit, and status effects.
-2. Obtain or add the approved BattleGrid specification.
-3. Implement BattleGrid.
-4. Validate the foundation in Godot 4.7.
-5. Add focused tests.
-6. Begin the first visible battle scene.
+## Next sprint — gray-box battle
+
+- [ ] Create BattleGrid scene and isometric visualization.
+- [ ] Create BattleUnit scene with placeholder sprite, labels, HP, and GRIT.
+- [ ] Create BattleScene.
+- [ ] Spawn Knox, Vic, Dom, and three test enemies.
+- [ ] Add camera and coordinate conversion.
+- [ ] Add movement highlighting and click-to-move.
+- [ ] Add basic attack and targeting.
+- [ ] Add action menu and selected-unit HUD.
+- [ ] Add simplified enemy AI.
+- [ ] Expand to six enemies after the loop is stable.
+
+## Objective sprint
+
+- [ ] Evidence interaction
+- [ ] Extraction area
+- [ ] Objective tracker
+- [ ] Evidence-based mission success
+- [ ] Failure when objective completion becomes impossible
+- [ ] Results screen
+- [ ] Minimal CODE/morale integration
+- [ ] Optional surrender/recruitment if schedule permits
+
+## Content sprint
+
+- [ ] Unit Resource schema and demo unit data
+- [ ] Ability Resource instances
+- [ ] Mission Resource schema
+- [ ] Faction Resource schema
+- [ ] Two abilities per crew member
+- [ ] Pre-mission dialogue
+- [ ] Outcome-aware post-mission dialogue
+
+## Demo flow sprint
+
+- [ ] Main menu
+- [ ] Improved dialogue UI
+- [ ] Pre-mission scene
+- [ ] Battle transition
+- [ ] Results transition
+- [ ] Post-mission scene
+- [ ] End-of-demo screen
+- [ ] Retry, replay, quit, and pause
+
+## Presentation and release
+
+- [ ] Character and environment art
+- [ ] UI theme
+- [ ] Animation and combat feedback
+- [ ] Music and sound
+- [ ] Optional voice integration
+- [ ] Controller and accessibility support
+- [ ] Windows export
+- [ ] Three clean end-to-end runs
+- [ ] Trusted-circle playtest
+- [ ] itch.io package
