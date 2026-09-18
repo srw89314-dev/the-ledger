@@ -77,7 +77,7 @@ func get_tile(pos: Vector2i) -> Dictionary:
 	return tiles[pos.x][pos.y]
 
 
-func set_tile_type(pos: Vector2i, tile_type: TileType) -> bool:
+func set_tile_type(pos: Vector2i, tile_type: int) -> bool:
 	var tile := get_tile(pos)
 	if tile.is_empty():
 		return false
@@ -261,7 +261,8 @@ func place_unit(unit: BattleUnit, pos: Vector2i) -> Dictionary:
 		if old_tile.get("unit") == unit:
 			old_tile["unit"] = null
 
-	get_tile(pos)["unit"] = unit
+	var new_tile := get_tile(pos)
+	new_tile["unit"] = unit
 	unit.grid_position = pos
 	return {"success": true, "position": pos}
 

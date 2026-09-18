@@ -68,11 +68,11 @@ func _test_occupancy_and_allied_traversal() -> void:
 	var reachable := grid.movement_range(mover)
 	_expect(Vector2i(2, 0) in reachable, "Mover should traverse through an ally.")
 	_expect(
-		not Vector2i(1, 0) in reachable,
+		not (Vector2i(1, 0) in reachable),
 		"An allied occupied tile should not be a destination."
 	)
 	_expect(
-		not Vector2i(0, 1) in reachable,
+		not (Vector2i(0, 1) in reachable),
 		"An enemy occupied tile should block movement."
 	)
 
