@@ -5,9 +5,9 @@ extends CanvasLayer
 @onready var objective_label: Label = $Panel/Margin/VBox/Objective
 @onready var help_label: Label = $Panel/Margin/VBox/Help
 
-var battle: BattleScene
+var battle
 
-func bind(scene: BattleScene) -> void:
+func bind(scene) -> void:
 	battle = scene
 
 func _process(_delta: float) -> void:
