@@ -169,10 +169,10 @@ static func _apply(
 
 	match ability.effect_type:
 		"damage":
-			var damage_result := _calculate_damage(user, target, ability)
+			var damage_result: Dictionary = _calculate_damage(user, target, ability)
 			var damage: int = damage_result["damage"]
 			if not ability.is_lethal:
-				damage = min(damage, max(0, target.current_hp - 1))
+				damage = mini(damage, maxi(0, target.current_hp - 1))
 			result["damage"] = damage
 			result["critical"] = bool(damage_result["critical"])
 			if damage > 0:
@@ -187,7 +187,7 @@ static func _apply(
 			target.heal(healing)
 		"grit_restore":
 			var grit_before: int = target.current_grit
-			target.restore_grit(max(0, ability.base_power))
+			target.restore_grit(maxi(0, ability.base_power))
 			result["grit_restored"] = target.current_grit - grit_before
 		"status":
 			if _apply_status(target, ability.status_effect_id, ability.status_duration):
