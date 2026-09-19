@@ -27,7 +27,7 @@ static func execute(
 		return result
 
 	var target_position: Vector2i = target_position_result["position"]
-	var distance := grid.grid_distance(user.grid_position, target_position)
+	var distance: int = grid.grid_distance(user.grid_position, target_position)
 	if distance < ability.range_min or distance > ability.range_max:
 		result["failure_reason"] = "target_out_of_range"
 		return result
@@ -105,7 +105,7 @@ static func _get_targets(
 			if not bool(target_position_result.get("success", false)):
 				return targets
 			var center: Vector2i = target_position_result["position"]
-			var radius := 2 if ability.area_type == "area_2" else 3
+			var radius: int = 2 if ability.area_type == "area_2" else 3
 			for candidate in all_units:
 				if not candidate is BattleUnit:
 					continue
@@ -178,15 +178,15 @@ static func _apply(
 			if damage > 0:
 				target.take_damage(damage)
 		"code_damage":
-			var code_damage := max(1, ability.base_power + int(user.edge * 0.3))
+			var code_damage: int = maxi(1, ability.base_power + int(user.edge * 0.3))
 			result["code_damage"] = code_damage
 			target.modify_code(-code_damage)
 		"heal":
-			var healing := max(0, ability.base_power + int(user.edge * 0.2))
+			var healing: int = maxi(0, ability.base_power + int(user.edge * 0.2))
 			result["healed"] = healing
 			target.heal(healing)
 		"grit_restore":
-			var grit_before := target.current_grit
+			var grit_before: int = target.current_grit
 			target.restore_grit(max(0, ability.base_power))
 			result["grit_restored"] = target.current_grit - grit_before
 		"status":
@@ -224,7 +224,7 @@ static func _hit(
 	ability: Ability,
 	grid: BattleGrid
 ) -> bool:
-	var chance := float(user.aim)
+	var chance: float = float(user.aim)
 	if not ability.pierces_cover:
 		chance -= grid.get_cover_penalty(user.grid_position, target.grid_position)
 	chance += grid.get_elevation_bonus(user.grid_position, target.grid_position)
@@ -236,13 +236,13 @@ static func _calculate_damage(
 	target: BattleUnit,
 	ability: Ability
 ) -> Dictionary:
-	var stat_value = user.get(ability.stat_scaling)
-	var scale = stat_value if stat_value != null else user.atk
-	var damage := ability.base_power + int(scale * ability.scaling_factor)
-	damage = max(1, damage - int(target.def * 0.3))
+	var stat_value: Variant = user.get(ability.stat_scaling)
+	var scale: int = int(stat_value) if stat_value != null else user.atk
+	var damage: int = ability.base_power + int(scale * ability.scaling_factor)
+	damage = maxi(1, damage - int(target.def * 0.3))
 
-	var critical := ability.can_crit and randf() < CRITICAL_CHANCE
+	var critical: bool = ability.can_crit and randf() < CRITICAL_CHANCE
 	if critical:
 		damage = int(damage * CRITICAL_MULTIPLIER)
 
-	return {"damage": max(1, damage), "critical": critical}
+	return {"damage": maxi(1, damage), "critical": critical}
