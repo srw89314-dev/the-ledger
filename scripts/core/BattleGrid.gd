@@ -159,7 +159,7 @@ func move_cost(from_pos: Vector2i, to_pos: Vector2i) -> int:
 	if not valid(from_pos) or not valid(to_pos):
 		return 999999
 	var tile := get_tile(to_pos)
-	var terrain_cost := 2 if int(tile.get("type", TileType.OPEN)) == TileType.DIFFICULT else 1
+	var terrain_cost: int = 2 if int(tile.get("type", TileType.OPEN)) == TileType.DIFFICULT else 1
 	return terrain_cost + abs(elevation(to_pos) - elevation(from_pos))
 
 
@@ -228,7 +228,7 @@ func _movement_search(unit: BattleUnit, budget: int) -> Dictionary:
 		for next_pos in neighbors(current_pos):
 			if not is_traversable(next_pos, unit):
 				continue
-			var next_cost := current_cost + move_cost(current_pos, next_pos)
+			var next_cost: int = current_cost + move_cost(current_pos, next_pos)
 			if next_cost > budget:
 				continue
 			if not costs.has(next_pos) or next_cost < int(costs[next_pos]):
@@ -277,7 +277,7 @@ func move_unit(unit: BattleUnit, destination: Vector2i) -> Dictionary:
 	if path.is_empty():
 		return _failure("unreachable_destination")
 
-	var cost := path_cost(path)
+	var cost: int = path_cost(path)
 	if cost > unit.movement_remaining:
 		return _failure("insufficient_movement")
 
@@ -333,7 +333,7 @@ func get_cover_penalty(from_pos: Vector2i, to_pos: Vector2i) -> float:
 
 
 func get_elevation_bonus(from_pos: Vector2i, to_pos: Vector2i) -> float:
-	var difference := elevation(from_pos) - elevation(to_pos)
+	var difference: int = elevation(from_pos) - elevation(to_pos)
 	if difference > 0:
 		return 10.0
 	if difference < 0:
@@ -345,9 +345,9 @@ func has_line_of_sight(from_pos: Vector2i, to_pos: Vector2i) -> bool:
 	if not valid(from_pos) or not valid(to_pos):
 		return false
 
-	var dx := to_pos.x - from_pos.x
-	var dy := to_pos.y - from_pos.y
-	var steps := max(abs(dx), abs(dy))
+	var dx: int = to_pos.x - from_pos.x
+	var dy: int = to_pos.y - from_pos.y
+	var steps: int = maxi(abs(dx), abs(dy))
 	if steps == 0:
 		return true
 
@@ -414,7 +414,7 @@ func apply_knockback(
 	if direction == Vector2i.ZERO:
 		return _failure("missing_direction")
 
-	var moved := 0
+	var moved: int = 0
 	for _index in range(tiles_to_move):
 		var next_pos: Vector2i = unit.grid_position + direction
 		if (
@@ -429,7 +429,7 @@ func apply_knockback(
 				"collision": true,
 			}
 
-		var drop := elevation(unit.grid_position) - elevation(next_pos)
+		var drop: int = elevation(unit.grid_position) - elevation(next_pos)
 		if drop > 0:
 			unit.take_damage(drop * 15)
 
