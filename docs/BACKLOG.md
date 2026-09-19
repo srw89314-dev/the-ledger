@@ -70,15 +70,18 @@ Last reconciled: September 18, 2026
 
 ## Next sprint — gray-box battle
 
-- [ ] Create BattleGrid scene and isometric visualization.
-- [ ] Create BattleUnit scene with placeholder sprite, labels, HP, and GRIT.
-- [ ] Create BattleScene.
-- [ ] Spawn Knox, Vic, Dom, and three test enemies.
-- [ ] Add camera and coordinate conversion.
-- [ ] Add movement highlighting and click-to-move.
-- [ ] Add basic attack and targeting.
-- [ ] Add action menu and selected-unit HUD.
-- [ ] Add simplified enemy AI.
+Implementation status below means code/scenes exist on `playable-v01`; Godot runtime verification is still pending.
+
+- [x] Create BattleGrid scene and isometric visualization — implemented, unverified.
+- [x] Create BattleUnit scene with placeholder marker and HP visualization — implemented, unverified.
+- [x] Create BattleScene — implemented, unverified.
+- [x] Spawn Knox, Vic, Dom, and three test enemies — implemented, unverified.
+- [x] Add coordinate conversion and screen placement — implemented, unverified.
+- [x] Add movement highlighting and click-to-move — implemented, unverified.
+- [x] Add basic attack and targeting — implemented, unverified.
+- [x] Add selected-unit HUD and battle feedback — implemented, unverified.
+- [x] Add simplified enemy AI — implemented, unverified.
+- [ ] Add dedicated camera controls if playtesting shows they are needed.
 - [ ] Expand to six enemies after the loop is stable.
 
 ## Objective sprint
