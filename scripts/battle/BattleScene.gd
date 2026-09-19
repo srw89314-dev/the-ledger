@@ -5,6 +5,7 @@ const GRID_WIDTH := 12
 const GRID_HEIGHT := 10
 const TILE_WIDTH := 64.0
 const TILE_HEIGHT := 32.0
+const UNIT_SCENE := preload("res://scenes/characters/BattleUnit.tscn")
 
 @onready var grid: BattleGrid = $BattleGrid
 @onready var units_root: Node2D = $Units
@@ -15,17 +16,54 @@ var selected_unit: BattleUnit = null
 var highlighted_tiles: Array = []
 var secured_evidence: Array[String] = []
 var battle_finished := false
+var mission_result := ""
+var targeting_attack := false
+var basic_attack: Ability
 
 func _ready() -> void:
 	grid.configure(GRID_WIDTH, GRID_HEIGHT)
 	_configure_graybox_map()
+	basic_attack = _make_basic_attack()
+	_spawn_demo_units()
+	turn_manager.turn_started.connect(_on_turn_started)
+	turn_manager.round_started.connect(_on_round_started)
+	turn_manager.initialize(units)
 	queue_redraw()
 
+func _unhandled_input(event: InputEvent) -> void:
+	if battle_finished:
+		if event is InputEventKey and event.pressed and event.keycode == KEY_R:
+			get_tree().reload_current_scene()
+		return
+	if event is InputEventKey and event.pressed:
+		if event.keycode == KEY_E:
+			end_current_turn()
+			return
+		if event.keycode == KEY_A and selected_unit != null:
+			targeting_attack = true
+			highlighted_tiles.clear()
+			queue_redraw()
+			return
+		if event.keycode == KEY_F and selected_unit != null:
+			try_collect_evidence(selected_unit)
+			return
+	if not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
+		return
+	var local := to_local(event.position)
+	var clicked_unit := _unit_near(local)
+	if targeting_attack and clicked_unit != null:
+		try_basic_attack(clicked_unit)
+		return
+	if clicked_unit != null and clicked_unit.faction == "crew":
+		select_unit(clicked_unit)
+		return
+	if selected_unit != null:
+		var tile := screen_to_grid(local)
+		if tile in highlighted_tiles:
+			try_move_selected(tile)
+
 func grid_to_screen(pos: Vector2i) -> Vector2:
-	return Vector2(
-		(pos.x - pos.y) * TILE_WIDTH * 0.5,
-		(pos.x + pos.y) * TILE_HEIGHT * 0.5
-	)
+	return Vector2((pos.x - pos.y) * TILE_WIDTH * 0.5, (pos.x + pos.y) * TILE_HEIGHT * 0.5)
 
 func screen_to_grid(screen_pos: Vector2) -> Vector2i:
 	var gx := (screen_pos.x / (TILE_WIDTH * 0.5) + screen_pos.y / (TILE_HEIGHT * 0.5)) * 0.5
@@ -35,17 +73,17 @@ func screen_to_grid(screen_pos: Vector2) -> Vector2i:
 func select_unit(unit: BattleUnit) -> bool:
 	if battle_finished or unit == null or unit.is_downed or unit.is_surrendered:
 		return false
-	if unit.faction != "crew":
-		return false
-	if turn_manager.current_unit() != null and turn_manager.current_unit() != unit:
+	if unit.faction != "crew" or turn_manager.current_unit() != unit:
 		return false
 	selected_unit = unit
+	targeting_attack = false
 	highlighted_tiles = grid.movement_range(unit)
 	queue_redraw()
 	return true
 
 func clear_selection() -> void:
 	selected_unit = null
+	targeting_attack = false
 	highlighted_tiles.clear()
 	queue_redraw()
 
@@ -56,7 +94,20 @@ func try_move_selected(destination: Vector2i) -> Dictionary:
 	if bool(result.get("success", false)):
 		selected_unit.position = grid_to_screen(selected_unit.grid_position)
 		highlighted_tiles = grid.movement_range(selected_unit)
+		try_collect_evidence(selected_unit)
+		_evaluate_mission()
 		queue_redraw()
+	return result
+
+func try_basic_attack(target: BattleUnit) -> Dictionary:
+	if selected_unit == null:
+		return {"success": false, "failure_reason": "no_selected_unit"}
+	var result := AbilitySystem.execute(selected_unit, basic_attack, target, grid, units)
+	targeting_attack = false
+	highlighted_tiles.clear()
+	if bool(result.get("success", false)):
+		_evaluate_mission()
+	queue_redraw()
 	return result
 
 func try_collect_evidence(unit: BattleUnit) -> String:
@@ -69,21 +120,148 @@ func try_collect_evidence(unit: BattleUnit) -> String:
 	queue_redraw()
 	return evidence_id
 
+func end_current_turn() -> void:
+	if battle_finished:
+		return
+	clear_selection()
+	turn_manager.advance_turn()
+
+func _on_turn_started(unit: BattleUnit) -> void:
+	if battle_finished:
+		return
+	if unit.faction == "crew":
+		select_unit(unit)
+	else:
+		call_deferred("_run_enemy_turn", unit)
+	queue_redraw()
+
+func _on_round_started(_round_number: int) -> void:
+	queue_redraw()
+
+func _run_enemy_turn(enemy: BattleUnit) -> void:
+	if battle_finished or enemy == null or enemy.is_downed:
+		return
+	var target := _nearest_crew(enemy)
+	if target == null:
+		_evaluate_mission()
+		return
+	if _can_attack(enemy, target):
+		AbilitySystem.execute(enemy, basic_attack, target, grid, units)
+	else:
+		_move_enemy_toward(enemy, target)
+		if _can_attack(enemy, target):
+			AbilitySystem.execute(enemy, basic_attack, target, grid, units)
+	_evaluate_mission()
+	if not battle_finished:
+		turn_manager.advance_turn()
+
+func _move_enemy_toward(enemy: BattleUnit, target: BattleUnit) -> void:
+	var best_pos := enemy.grid_position
+	var best_distance := grid.grid_distance(enemy.grid_position, target.grid_position)
+	for pos in grid.movement_range(enemy):
+		if pos == enemy.grid_position:
+			continue
+		var distance := grid.grid_distance(pos, target.grid_position)
+		if distance < best_distance:
+			best_distance = distance
+			best_pos = pos
+	if best_pos != enemy.grid_position:
+		grid.move_unit(enemy, best_pos)
+		enemy.position = grid_to_screen(enemy.grid_position)
+
+func _can_attack(attacker: BattleUnit, target: BattleUnit) -> bool:
+	var distance := grid.grid_distance(attacker.grid_position, target.grid_position)
+	return (
+		attacker.is_ability_ready(basic_attack)
+		and distance >= basic_attack.range_min
+		and distance <= basic_attack.range_max
+		and (not basic_attack.requires_line_of_sight or grid.has_line_of_sight(attacker.grid_position, target.grid_position))
+	)
+
+func _nearest_crew(enemy: BattleUnit) -> BattleUnit:
+	var best: BattleUnit = null
+	var best_distance := 999999
+	for candidate in units:
+		if not candidate is BattleUnit or candidate.faction != "crew" or candidate.is_downed or candidate.is_surrendered:
+			continue
+		var distance := grid.grid_distance(enemy.grid_position, candidate.grid_position)
+		if distance < best_distance:
+			best_distance = distance
+			best = candidate
+	return best
+
+func _spawn_demo_units() -> void:
+	_spawn_unit("knox", "Knox", "crew", Vector2i(1,8), 32)
+	_spawn_unit("vic", "Vic", "crew", Vector2i(2,8), 28)
+	_spawn_unit("dom", "Dom", "crew", Vector2i(1,7), 24)
+	_spawn_unit("csd_1", "CSD-1", "csd", Vector2i(7,5), 22)
+	_spawn_unit("csd_2", "CSD-2", "csd", Vector2i(9,3), 20)
+	_spawn_unit("csd_3", "CSD-3", "csd", Vector2i(10,6), 18)
+
+func _spawn_unit(id: String, name_text: String, faction_name: String, pos: Vector2i, speed: int) -> void:
+	var unit := UNIT_SCENE.instantiate() as BattleUnit
+	unit.unit_id = id
+	unit.display_name = name_text
+	unit.faction = faction_name
+	unit.base_spd = speed
+	units_root.add_child(unit)
+	unit.initialize_stats()
+	var placement := grid.place_unit(unit, pos)
+	if not bool(placement.get("success", false)):
+		push_error("Could not place %s at %s" % [name_text, pos])
+		unit.queue_free()
+		return
+	unit.position = grid_to_screen(pos)
+	units.append(unit)
+
+func _make_basic_attack() -> Ability:
+	var ability := Ability.new()
+	ability.ability_id = "basic_attack"
+	ability.display_name = "Basic Attack"
+	ability.grit_cost = 0
+	ability.range_min = 1
+	ability.range_max = 3
+	ability.targets = "enemy"
+	ability.requires_line_of_sight = true
+	ability.effect_type = "damage"
+	ability.base_power = 18
+	ability.stat_scaling = "atk"
+	ability.scaling_factor = 0.45
+	ability.can_crit = false
+	return ability
+
+func _unit_near(point: Vector2) -> BattleUnit:
+	var nearest: BattleUnit = null
+	var nearest_distance := 22.0
+	for candidate in units:
+		if not candidate is BattleUnit or candidate.is_downed:
+			continue
+		var distance := candidate.position.distance_to(point)
+		if distance <= nearest_distance:
+			nearest_distance = distance
+			nearest = candidate
+	return nearest
+
 func _evaluate_mission() -> String:
 	if battle_finished:
-		return "finished"
+		return mission_result
 	var eligible_crew := units.filter(func(candidate):
 		return candidate is BattleUnit and candidate.faction == "crew" and not candidate.is_downed and not candidate.is_surrendered
 	)
 	if eligible_crew.is_empty():
 		battle_finished = true
-		return "failure"
+		mission_result = "failure"
+		clear_selection()
+		return mission_result
 	if secured_evidence.has("EVIDENCE_A"):
 		for candidate in eligible_crew:
 			if grid.is_extraction(candidate.grid_position):
 				battle_finished = true
-				return "success"
-	return "ongoing"
+				mission_result = "success"
+				clear_selection()
+				return mission_result
+	mission_result = "ongoing"
+	return mission_result
 
 func _configure_graybox_map() -> void:
 	for pos in [Vector2i(5,3), Vector2i(5,4), Vector2i(5,5), Vector2i(8,7)]:
