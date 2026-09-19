@@ -115,7 +115,7 @@ func try_basic_attack(target: BattleUnit) -> Dictionary:
 	highlighted_tiles.clear()
 	if bool(result.get("success", false)):
 		var damage := int(result.get("damage", 0))
-		last_message = "%s attacked %s for %d damage." % [selected_unit.display_name, target.display_name, damage]
+		last_message = ("%s missed %s." % [selected_unit.display_name, target.display_name]) if damage == 0 else ("%s attacked %s for %d damage." % [selected_unit.display_name, target.display_name, damage])
 		_evaluate_mission()
 	else:
 		last_message = "Attack failed: %s" % str(result.get("failure_reason", "unknown"))
@@ -170,12 +170,14 @@ func _run_enemy_turn(enemy: BattleUnit) -> void:
 		return
 	if _can_attack(enemy, target):
 		var result := AbilitySystem.execute(enemy, basic_attack, target, grid, units)
-		last_message = "%s attacked %s for %d damage." % [enemy.display_name, target.display_name, int(result.get("damage", 0))]
+		var damage := int(result.get("damage", 0))
+		last_message = ("%s missed %s." % [enemy.display_name, target.display_name]) if damage == 0 else ("%s attacked %s for %d damage." % [enemy.display_name, target.display_name, damage])
 	else:
 		_move_enemy_toward(enemy, target)
 		if _can_attack(enemy, target):
 			var followup := AbilitySystem.execute(enemy, basic_attack, target, grid, units)
-			last_message = "%s attacked %s for %d damage." % [enemy.display_name, target.display_name, int(followup.get("damage", 0))]
+			var followup_damage := int(followup.get("damage", 0))
+			last_message = ("%s missed %s." % [enemy.display_name, target.display_name]) if followup_damage == 0 else ("%s attacked %s for %d damage." % [enemy.display_name, target.display_name, followup_damage])
 	_evaluate_mission()
 	if not battle_finished:
 		turn_manager.advance_turn()
@@ -331,5 +333,12 @@ func _draw() -> void:
 				fill = Color(0.28, 0.24, 0.20, 1.0)
 			if pos in highlighted_tiles:
 				fill = fill.lightened(0.25)
+			if targeting_attack and selected_unit != null:
+				var occupant = tile.get("unit")
+				if occupant is BattleUnit and occupant.faction != selected_unit.faction and _can_attack(selected_unit, occupant):
+					fill = Color(0.48, 0.12, 0.12, 1.0)
 			draw_colored_polygon(points, fill)
 			draw_polyline(PackedVector2Array([points[0],points[1],points[2],points[3],points[0]]), Color(0.55,0.58,0.60,1.0), 1.0)
+
+	if selected_unit != null:
+		draw_circle(selected_unit.position, 20.0, Color(0.95, 0.85, 0.25, 1.0), false, 3.0)
