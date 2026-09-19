@@ -6,7 +6,7 @@ Beckett "Knox" Willis assembles a crew to expose the corrupt Calloway Industrial
 
 ## Current status
 
-The project is in foundation development.
+The project is in playable-foundation development.
 
 Implemented or partially implemented:
 
@@ -16,13 +16,17 @@ Implemented or partially implemented:
 - BattleUnit model
 - Ability data model and execution foundation
 - Status-effect model and factory
+- BattleGrid with weighted pathfinding, occupancy, cover, line of sight, evidence, extraction, and knockback
+- Deterministic TurnManager
+- Ability range and line-of-sight validation
+- Automated foundation tests for grid, abilities, and turn order
 - Reconciled design foundation and demo scope
 
-Next milestone:
+Current milestone:
 
-- Implement and test BattleGrid
-- Integrate TurnManager
+- Validate the foundation in Godot
 - Build the first gray-box tactical battle
+- Connect visible unit selection, movement, combat, turns, enemy behavior, evidence, and extraction
 
 The project is not yet a playable demo.
 
@@ -36,6 +40,7 @@ See:
 
 - [Game foundation](docs/design/GAME_FOUNDATION.md)
 - [Demo scope](docs/design/DEMO_SCOPE.md)
+- [Playable v0.1](docs/design/PLAYABLE_V01.md)
 - [Battle grid](docs/design/BATTLE_GRID.md)
 - [Battle system](docs/design/BATTLE_SYSTEM.md)
 - [Story baseline](docs/design/STORY_AND_CHARACTERS.md)
@@ -52,14 +57,14 @@ Historical recovered material is preserved under [docs/recovered](docs/recovered
 
 Sean's current Godot installation is documented as:
 
-`C:\Godot\Godot_v4.7.1-stable_win64.exe`
+`C:\\Godot\\Godot_v4.7.1-stable_win64.exe`
 
 ## Run locally
 
 Open PowerShell and run:
 
 ```powershell
-& "C:\Godot\Godot_v4.7.1-stable_win64.exe" --path "C:\Users\srw89\OneDrive\Desktop\The Ledger"
+& "C:\\Godot\\Godot_v4.7.1-stable_win64.exe" --path "C:\\Users\\srw89\\OneDrive\\Desktop\\The Ledger"
 ```
 
 For console/headless validation, use the matching Godot console executable with `--headless`.
