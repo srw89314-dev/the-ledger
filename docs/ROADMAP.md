@@ -14,37 +14,41 @@
 
 ## Milestone 1 — Technical foundation
 
-- [ ] Implement BattleGrid from the authoritative specification.
-- [ ] Add grid rule tests.
-- [ ] Integrate TurnManager.
-- [ ] Add turn-order tests.
-- [ ] Complete range and line-of-sight validation.
+- [x] Implement BattleGrid from the authoritative specification.
+- [x] Add grid rule tests.
+- [x] Integrate TurnManager.
+- [x] Add turn-order tests.
+- [x] Complete range and line-of-sight validation.
 - [ ] Validate current ability and status systems in Godot.
 - [ ] Resolve all parser/runtime errors.
 
 **Gate:** Units can be placed, moved, targeted, affected, and advanced through turns reliably.
 
-## Milestone 2 — Gray-box battle
+## Milestone 2 — Gray-box battle / Playable v0.1
 
 - [ ] Create the isometric 12×10 BattleGrid scene.
 - [ ] Create reusable BattleUnit scene.
 - [ ] Create BattleScene.
 - [ ] Add camera and grid-to-screen conversion.
-- [ ] Spawn Knox, Vic, Dom, and test enemies.
+- [ ] Spawn Knox, Vic, Dom, and three test enemies.
+- [ ] Select a crew unit with clear visual feedback.
 - [ ] Highlight movement destinations.
 - [ ] Implement click-to-move.
-- [ ] Implement basic attacks.
+- [ ] Implement a basic attack using the existing AbilitySystem.
 - [ ] Implement action menu and basic HUD.
+- [ ] Connect End Turn and visible turn/round state.
 - [ ] Add reliable simplified enemy turns.
+- [ ] Add evidence interaction and extraction to the v0.1 loop.
+- [ ] Add unmistakable mission success/failure feedback.
 
-**Gate:** Several complete rounds can be played with placeholder graphics.
+**Gate:** A player can launch a gray-box mission, make tactical choices through several rounds, secure evidence, extract, and receive a clear result using placeholder graphics.
 
 ## Milestone 3 — Ledger identity
 
-- [ ] Add evidence locations and interaction.
-- [ ] Add extraction.
+- [ ] Expand evidence locations and interaction.
+- [ ] Expand extraction rules.
 - [ ] Add objective tracking.
-- [ ] Add evidence-based victory and failure.
+- [ ] Add evidence-based victory and failure edge cases.
 - [ ] Add minimal CODE/morale behavior.
 - [ ] Add surrender/recruitment only if stable enough for Demo 1.
 - [ ] Add results that separate objective success from combat performance.
