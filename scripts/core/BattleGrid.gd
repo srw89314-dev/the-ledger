@@ -138,7 +138,7 @@ func is_traversable(pos: Vector2i, mover: BattleUnit = null) -> bool:
 	if _blocks_movement(pos):
 		return false
 
-	var occupant = get_tile(pos).get("unit")
+	var occupant: Variant = get_tile(pos).get("unit")
 	if occupant == null or occupant == mover:
 		return true
 	if mover == null:
@@ -149,7 +149,7 @@ func is_traversable(pos: Vector2i, mover: BattleUnit = null) -> bool:
 func is_valid_destination(pos: Vector2i, mover: BattleUnit = null) -> bool:
 	if _blocks_movement(pos):
 		return false
-	var occupant = get_tile(pos).get("unit")
+	var occupant: Variant = get_tile(pos).get("unit")
 	return occupant == null or occupant == mover
 
 
@@ -326,7 +326,7 @@ func get_cover_penalty(from_pos: Vector2i, to_pos: Vector2i) -> float:
 	var tile := get_tile(to_pos)
 	if tile.is_empty():
 		return 0.0
-	var direction := _direction_sign(from_pos - to_pos)
+	var direction: Vector2i = _direction_sign(from_pos - to_pos)
 	if direction in tile.get("cover_dirs", []):
 		return get_cover_value(to_pos) * 100.0
 	return 0.0
@@ -352,7 +352,7 @@ func has_line_of_sight(from_pos: Vector2i, to_pos: Vector2i) -> bool:
 		return true
 
 	for index in range(1, steps):
-		var sample := Vector2i(
+		var sample: Vector2i = Vector2i(
 			roundi(from_pos.x + dx * float(index) / steps),
 			roundi(from_pos.y + dy * float(index) / steps)
 		)
