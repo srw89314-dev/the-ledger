@@ -19,6 +19,7 @@ var battle_finished := false
 var mission_result := ""
 var targeting_attack := false
 var basic_attack: Ability
+var last_message := "Secure the evidence and return to extraction."
 
 func _ready() -> void:
 	grid.configure(GRID_WIDTH, GRID_HEIGHT)
@@ -42,6 +43,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.keycode == KEY_A and selected_unit != null:
 			targeting_attack = true
 			highlighted_tiles.clear()
+			last_message = "Attack mode: click a hostile within range and line of sight."
 			queue_redraw()
 			return
 		if event.keycode == KEY_F and selected_unit != null:
@@ -93,6 +95,7 @@ func try_move_selected(destination: Vector2i) -> Dictionary:
 	var result := grid.move_unit(selected_unit, destination)
 	if bool(result.get("success", false)):
 		selected_unit.position = grid_to_screen(selected_unit.grid_position)
+		last_message = "%s moved %d movement point(s)." % [selected_unit.display_name, int(result.get("cost", 0))]
 		highlighted_tiles = grid.movement_range(selected_unit)
 		try_collect_evidence(selected_unit)
 		_evaluate_mission()
@@ -104,13 +107,18 @@ func try_basic_attack(target: BattleUnit) -> Dictionary:
 		return {"success": false, "failure_reason": "no_selected_unit"}
 	if target == null or target.faction == selected_unit.faction:
 		targeting_attack = false
+		last_message = "Invalid attack target."
 		queue_redraw()
 		return {"success": false, "failure_reason": "invalid_target"}
 	var result := AbilitySystem.execute(selected_unit, basic_attack, target, grid, units)
 	targeting_attack = false
 	highlighted_tiles.clear()
 	if bool(result.get("success", false)):
+		var damage := int(result.get("damage", 0))
+		last_message = "%s attacked %s for %d damage." % [selected_unit.display_name, target.display_name, damage]
 		_evaluate_mission()
+	else:
+		last_message = "Attack failed: %s" % str(result.get("failure_reason", "unknown"))
 	queue_redraw()
 	return result
 
@@ -120,6 +128,7 @@ func try_collect_evidence(unit: BattleUnit) -> String:
 	var evidence_id := grid.collect_evidence(unit.grid_position)
 	if evidence_id != "" and not secured_evidence.has(evidence_id):
 		secured_evidence.append(evidence_id)
+		last_message = "%s secured the evidence. Return to extraction." % unit.display_name
 	_evaluate_mission()
 	queue_redraw()
 	return evidence_id
@@ -127,6 +136,9 @@ func try_collect_evidence(unit: BattleUnit) -> String:
 func end_current_turn() -> void:
 	if battle_finished:
 		return
+	var ending := turn_manager.current_unit()
+	if ending != null:
+		last_message = "%s ended their turn." % ending.display_name
 	clear_selection()
 	turn_manager.advance_turn()
 
@@ -135,7 +147,9 @@ func _on_turn_started(unit: BattleUnit) -> void:
 		return
 	if unit.faction == "crew":
 		select_unit(unit)
+		last_message = "%s is ready." % unit.display_name
 	else:
+		last_message = "%s is acting..." % unit.display_name
 		call_deferred("_run_enemy_turn", unit)
 	queue_redraw()
 
@@ -155,11 +169,13 @@ func _run_enemy_turn(enemy: BattleUnit) -> void:
 			turn_manager.advance_turn()
 		return
 	if _can_attack(enemy, target):
-		AbilitySystem.execute(enemy, basic_attack, target, grid, units)
+		var result := AbilitySystem.execute(enemy, basic_attack, target, grid, units)
+		last_message = "%s attacked %s for %d damage." % [enemy.display_name, target.display_name, int(result.get("damage", 0))]
 	else:
 		_move_enemy_toward(enemy, target)
 		if _can_attack(enemy, target):
-			AbilitySystem.execute(enemy, basic_attack, target, grid, units)
+			var followup := AbilitySystem.execute(enemy, basic_attack, target, grid, units)
+			last_message = "%s attacked %s for %d damage." % [enemy.display_name, target.display_name, int(followup.get("damage", 0))]
 	_evaluate_mission()
 	if not battle_finished:
 		turn_manager.advance_turn()
@@ -263,6 +279,7 @@ func _evaluate_mission() -> String:
 	if eligible_crew.is_empty():
 		battle_finished = true
 		mission_result = "failure"
+		last_message = "MISSION FAILED — all eligible crew are down."
 		clear_selection()
 		return mission_result
 	if secured_evidence.has("EVIDENCE_A"):
@@ -270,6 +287,7 @@ func _evaluate_mission() -> String:
 			if grid.is_extraction(candidate.grid_position):
 				battle_finished = true
 				mission_result = "success"
+				last_message = "MISSION SUCCESS — evidence secured and crew extracted."
 				clear_selection()
 				return mission_result
 	mission_result = "ongoing"
