@@ -1,0 +1,29 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/BattleHUD.gd" id="1"]
+
+[node name="BattleHUD" type="CanvasLayer"]
+script = ExtResource("1")
+
+[node name="Panel" type="PanelContainer" parent="."]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 610.0
+offset_bottom = 132.0
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin"]
+
+[node name="Status" type="Label" parent="Panel/Margin/VBox"]
+text = "Battle status"
+
+[node name="Objective" type="Label" parent="Panel/Margin/VBox"]
+text = "Objective"
+
+[node name="Help" type="Label" parent="Panel/Margin/VBox"]
+text = "Controls"
