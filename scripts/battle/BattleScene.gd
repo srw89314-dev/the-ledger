@@ -102,6 +102,10 @@ func try_move_selected(destination: Vector2i) -> Dictionary:
 func try_basic_attack(target: BattleUnit) -> Dictionary:
 	if selected_unit == null:
 		return {"success": false, "failure_reason": "no_selected_unit"}
+	if target == null or target.faction == selected_unit.faction:
+		targeting_attack = false
+		queue_redraw()
+		return {"success": false, "failure_reason": "invalid_target"}
 	var result := AbilitySystem.execute(selected_unit, basic_attack, target, grid, units)
 	targeting_attack = false
 	highlighted_tiles.clear()
@@ -139,11 +143,16 @@ func _on_round_started(_round_number: int) -> void:
 	queue_redraw()
 
 func _run_enemy_turn(enemy: BattleUnit) -> void:
-	if battle_finished or enemy == null or enemy.is_downed:
+	if battle_finished:
+		return
+	if enemy == null or enemy.is_downed or enemy.is_surrendered:
+		turn_manager.advance_turn()
 		return
 	var target := _nearest_crew(enemy)
 	if target == null:
 		_evaluate_mission()
+		if not battle_finished:
+			turn_manager.advance_turn()
 		return
 	if _can_attack(enemy, target):
 		AbilitySystem.execute(enemy, basic_attack, target, grid, units)
