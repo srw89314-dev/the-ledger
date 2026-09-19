@@ -1,8 +1,10 @@
 extends Node
-## Bootstrap scene. Currently just kicks off a test dialogue so
-## DialogueManager can be verified in the editor — remove this once real
-## game flow (title screen, mission select, etc.) lands here instead.
 
+const BATTLE_SCENE := preload("res://scenes/battle/BattleScene.tscn")
 
 func _ready() -> void:
-	DialogueManager.start_dialogue("res://data/dialogue/demo_intro.json")
+	var battle := BATTLE_SCENE.instantiate()
+	add_child(battle)
+	var hud = battle.get_node_or_null("BattleHUD")
+	if hud != null and hud.has_method("bind"):
+		hud.bind(battle)
