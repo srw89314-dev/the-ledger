@@ -49,8 +49,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 	if not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
 		return
-	var local := to_local(event.position)
-	var clicked_unit := _unit_near(local)
+	var local_point := to_local(event.position)
+	var clicked_unit := _unit_near(local_point)
 	if targeting_attack and clicked_unit != null:
 		try_basic_attack(clicked_unit)
 		return
@@ -58,7 +58,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		select_unit(clicked_unit)
 		return
 	if selected_unit != null:
-		var tile := screen_to_grid(local)
+		var tile := screen_to_grid(local_point)
 		if tile in highlighted_tiles:
 			try_move_selected(tile)
 
@@ -204,6 +204,9 @@ func _spawn_unit(id: String, name_text: String, faction_name: String, pos: Vecto
 	unit.display_name = name_text
 	unit.faction = faction_name
 	unit.base_spd = speed
+	unit.base_aim = 85
+	unit.base_hp = 100 if faction_name == "crew" else 65
+	unit.base_atk = 30 if faction_name == "crew" else 24
 	units_root.add_child(unit)
 	unit.initialize_stats()
 	var placement := grid.place_unit(unit, pos)
@@ -270,8 +273,10 @@ func _configure_graybox_map() -> void:
 		grid.set_tile_type(pos, BattleGrid.TileType.DIFFICULT)
 	for pos in [Vector2i(4,3), Vector2i(6,3), Vector2i(7,5), Vector2i(9,5)]:
 		grid.set_tile_type(pos, BattleGrid.TileType.COVER_HALF)
+		grid.set_cover_directions(pos, BattleGrid.CARDINAL_DIRECTIONS)
 	for pos in [Vector2i(7,2), Vector2i(8,2), Vector2i(8,5)]:
 		grid.set_tile_type(pos, BattleGrid.TileType.COVER_FULL)
+		grid.set_cover_directions(pos, BattleGrid.CARDINAL_DIRECTIONS)
 	grid.set_evidence(Vector2i(9,1), "EVIDENCE_A")
 	for pos in [Vector2i(0,8), Vector2i(0,9), Vector2i(1,9)]:
 		grid.set_extraction(pos)
