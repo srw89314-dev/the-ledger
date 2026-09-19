@@ -24,7 +24,7 @@ func _process(_delta: float) -> void:
 		]
 	status_label.text = "Round %d | Turn: %s\n%s" % [battle.turn_manager.round_number, current_name, selected_text]
 	var evidence := "SECURED" if battle.secured_evidence.has("EVIDENCE_A") else "NOT SECURED"
-	objective_label.text = "OBJECTIVE: Secure evidence [%s] and return to green extraction." % evidence
+	objective_label.text = "OBJECTIVE: Secure evidence [%s] and return to green extraction.\n%s" % [evidence, battle.last_message]
 	if battle.battle_finished:
 		help_label.text = "MISSION %s — Press R to retry" % battle.mission_result.to_upper()
 	else:
