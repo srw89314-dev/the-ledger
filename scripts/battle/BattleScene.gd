@@ -262,11 +262,11 @@ func _make_basic_attack() -> Ability:
 
 func _unit_near(point: Vector2) -> BattleUnit:
 	var nearest: BattleUnit = null
-	var nearest_distance := 22.0
+	var nearest_distance: float = 22.0
 	for candidate in units:
 		if not candidate is BattleUnit or candidate.is_downed:
 			continue
-		var distance := candidate.position.distance_to(point)
+		var distance: float = candidate.position.distance_to(point)
 		if distance <= nearest_distance:
 			nearest_distance = distance
 			nearest = candidate
