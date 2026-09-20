@@ -133,14 +133,14 @@ Implementation status below means code/scenes exist on `playable-v01`; Godot run
 - [x] Define Calloway Records Annex as the Mission 1 working environment.
 - [x] Create character and environment art integration folders.
 - [x] Add optional character sprite hook with prototype marker fallback — runtime verification pending.
-- [ ] Create first Knox gameplay sprite.
-- [ ] Create first Vic gameplay sprite.
-- [ ] Create first Dom gameplay sprite.
-- [ ] Create CSD enemy gameplay sprite.
-- [ ] Replace gray-box floor with environment floor art.
-- [ ] Add real half-cover/full-cover props.
-- [ ] Add evidence prop.
-- [ ] Add extraction/getaway visual.
+- [x] Create first Knox gameplay sprite — first-pass vector sprite implemented; runtime verification pending.
+- [x] Create first Vic gameplay sprite — first-pass vector sprite implemented; runtime verification pending.
+- [x] Create first Dom gameplay sprite — first-pass vector sprite implemented; runtime verification pending.
+- [x] Create CSD enemy gameplay sprite — first-pass vector sprite implemented; runtime verification pending.
+- [x] Add first Calloway Records Annex floor pass — implemented; runtime verification pending.
+- [x] Add first desk/shelving/wall cover props — implemented; runtime verification pending.
+- [x] Add first archive-terminal evidence prop — implemented; runtime verification pending.
+- [x] Add first getaway/extraction visual — implemented; runtime verification pending.
 - [ ] Add first lighting/color pass.
 
 ## Presentation and release
