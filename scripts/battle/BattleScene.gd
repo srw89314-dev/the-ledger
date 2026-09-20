@@ -14,6 +14,7 @@ const UNIT_SCENE := preload("res://scenes/characters/BattleUnit.tscn")
 var units: Array = []
 var selected_unit: BattleUnit = null
 var highlighted_tiles: Array = []
+var range_preview_tiles: Array = []
 var secured_evidence: Array[String] = []
 
 var battle_finished := false
@@ -110,6 +111,7 @@ func select_unit(unit: BattleUnit) -> bool:
 	command_menu = "main"
 	selected_ability = null
 	highlighted_tiles.clear()
+	range_preview_tiles.clear()
 	queue_redraw()
 	return true
 
@@ -119,6 +121,7 @@ func clear_selection() -> void:
 	command_menu = "main"
 	selected_ability = null
 	highlighted_tiles.clear()
+	range_preview_tiles.clear()
 	queue_redraw()
 
 func cancel_action_mode() -> void:
@@ -128,6 +131,7 @@ func cancel_action_mode() -> void:
 	command_menu = "main"
 	selected_ability = null
 	highlighted_tiles.clear()
+	range_preview_tiles.clear()
 	last_message = "Choose a command."
 	queue_redraw()
 
@@ -140,6 +144,7 @@ func begin_move_mode() -> void:
 	action_mode = "move"
 	command_menu = "main"
 	selected_ability = null
+	range_preview_tiles.clear()
 	highlighted_tiles = grid.movement_range(selected_unit)
 	last_message = "Move: choose a highlighted tile."
 	queue_redraw()
@@ -157,6 +162,7 @@ func open_skills_menu() -> void:
 	command_menu = "skills"
 	selected_ability = null
 	highlighted_tiles.clear()
+	range_preview_tiles.clear()
 	last_message = "Choose a skill."
 	queue_redraw()
 
@@ -165,6 +171,7 @@ func close_skills_menu() -> void:
 	action_mode = "command"
 	selected_ability = null
 	highlighted_tiles.clear()
+	range_preview_tiles.clear()
 	last_message = "Choose a command."
 	queue_redraw()
 
@@ -186,6 +193,7 @@ func _begin_target_mode(ability: Ability, command_name: String) -> void:
 	selected_ability = ability
 	action_mode = "target"
 	command_menu = "main"
+	range_preview_tiles = _ability_range_tiles(selected_unit, ability)
 	highlighted_tiles = _valid_target_tiles(selected_unit, ability)
 	last_message = "%s: %s — choose a highlighted target." % [command_name, ability.display_name]
 	queue_redraw()
@@ -197,6 +205,7 @@ func show_item_message() -> void:
 	command_menu = "main"
 	selected_ability = null
 	highlighted_tiles.clear()
+	range_preview_tiles.clear()
 	last_message = "No items are equipped yet. Item inventory is the next system layer."
 	queue_redraw()
 
@@ -213,6 +222,7 @@ func try_move_selected(destination: Vector2i) -> Dictionary:
 		action_mode = "command"
 		command_menu = "main"
 		highlighted_tiles.clear()
+		range_preview_tiles.clear()
 		last_message = "%s moved. Choose an action or Wait." % selected_unit.display_name
 		if grid.has_evidence(selected_unit.grid_position):
 			last_message = "Evidence located. Use Interact to secure it."
@@ -224,6 +234,10 @@ func try_execute_selected_ability(target: BattleUnit) -> Dictionary:
 	if selected_unit == null or selected_ability == null or action_mode != "target":
 		return {"success": false, "failure_reason": "ability_not_selected"}
 	if target == null:
+		return {"success": false, "failure_reason": "invalid_target"}
+	if target.grid_position not in highlighted_tiles:
+		last_message = "%s is not a valid target for %s." % [target.display_name, selected_ability.display_name]
+		queue_redraw()
 		return {"success": false, "failure_reason": "invalid_target"}
 
 	var ability_used: Ability = selected_ability
@@ -261,6 +275,7 @@ func try_execute_selected_ability(target: BattleUnit) -> Dictionary:
 	command_menu = "main"
 	selected_ability = null
 	highlighted_tiles.clear()
+	range_preview_tiles.clear()
 	queue_redraw()
 	return result
 
@@ -285,6 +300,7 @@ func try_collect_evidence(unit: BattleUnit) -> String:
 	command_menu = "main"
 	selected_ability = null
 	highlighted_tiles.clear()
+	range_preview_tiles.clear()
 	_evaluate_mission()
 	queue_redraw()
 	return evidence_id
@@ -392,6 +408,18 @@ func _can_use_ability(attacker: BattleUnit, target: BattleUnit, ability: Ability
 		and distance <= ability.range_max
 		and (not ability.requires_line_of_sight or grid.has_line_of_sight(attacker.grid_position, target.grid_position))
 	)
+
+func _ability_range_tiles(attacker: BattleUnit, ability: Ability) -> Array:
+	var tiles: Array = []
+	if attacker == null or ability == null:
+		return tiles
+	for x in range(grid.width):
+		for y in range(grid.height):
+			var pos := Vector2i(x, y)
+			var distance: int = grid.grid_distance(attacker.grid_position, pos)
+			if distance >= ability.range_min and distance <= ability.range_max:
+				tiles.append(pos)
+	return tiles
 
 func _valid_target_tiles(attacker: BattleUnit, ability: Ability) -> Array:
 	var tiles: Array = []
@@ -624,8 +652,10 @@ func _draw() -> void:
 
 			if action_mode == "move" and pos in highlighted_tiles:
 				fill = fill.lightened(0.25)
-			elif action_mode == "target" and pos in highlighted_tiles:
-				fill = Color(0.48, 0.12, 0.12, 1.0)
+			elif action_mode == "target" and pos in range_preview_tiles:
+				fill = Color(0.34, 0.16, 0.16, 1.0)
+				if pos in highlighted_tiles:
+					fill = Color(0.68, 0.12, 0.12, 1.0)
 
 			draw_colored_polygon(points, fill)
 			draw_polyline(
