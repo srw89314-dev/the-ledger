@@ -82,16 +82,17 @@ Implementation status below means code/scenes exist on `playable-v01`; Godot run
 - [x] Add selected-unit HUD and battle feedback — runtime verified; clickable End Turn verified.
 - [x] Add simplified enemy AI — runtime verified through automatic enemy turns and round rollover.
 - [ ] Add dedicated camera controls if playtesting shows they are needed.
+- [x] Allow battlefield clicks through noninteractive HUD — runtime verified.
 - [ ] Expand to six enemies after the loop is stable.
 
 ## Objective sprint
 
 - [x] Evidence interaction — explicit Interact action runtime verified.
-- [x] Extraction area — implemented and visually verified; success-flow verification pending.
-- [x] Objective tracker — implemented; runtime verification pending for secured state.
-- [x] Evidence-based mission success — implemented; runtime verification pending.
+- [x] Extraction area — runtime verified through successful extraction.
+- [x] Objective tracker — secured/unsecured states runtime verified.
+- [x] Evidence-based mission success — runtime verified through a completed mission.
 - [x] Failure when objective completion becomes impossible — runtime verified.
-- [x] Results overlay with retry — failure result and clickable retry runtime verified.
+- [x] Results overlay with retry — success/failure results and clickable retry runtime verified.
 - [ ] Minimal CODE/morale integration
 - [ ] Optional surrender/recruitment if schedule permits
 
