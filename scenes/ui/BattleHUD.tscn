@@ -39,3 +39,32 @@ text = "End Turn (E)"
 
 [node name="Help" type="Label" parent="Panel/Margin/VBox"]
 text = "Controls"
+
+[node name="ResultPanel" type="PanelContainer" parent="."]
+visible = false
+offset_left = 356.0
+offset_top = 226.0
+offset_right = 796.0
+offset_bottom = 422.0
+
+[node name="Margin" type="MarginContainer" parent="ResultPanel"]
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="ResultPanel/Margin"]
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="ResultPanel/Margin/VBox"]
+text = "MISSION COMPLETE"
+horizontal_alignment = 1
+
+[node name="Message" type="Label" parent="ResultPanel/Margin/VBox"]
+text = "Evidence secured."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Retry" type="Button" parent="ResultPanel/Margin/VBox"]
+text = "Retry Mission"
