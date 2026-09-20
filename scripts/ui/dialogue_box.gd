@@ -60,8 +60,10 @@ func hide_box() -> void:
 
 func _set_portrait(path: String) -> void:
 	if not path.is_empty() and ResourceLoader.exists(path):
-		_portrait.texture = load(path)
-		_portrait.visible = true
-	else:
-		_portrait.texture = null
-		_portrait.visible = false
+		var loaded: Resource = load(path)
+		if loaded is Texture2D:
+			_portrait.texture = loaded as Texture2D
+			_portrait.visible = true
+			return
+	_portrait.texture = null
+	_portrait.visible = false
