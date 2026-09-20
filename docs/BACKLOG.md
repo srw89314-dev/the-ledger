@@ -79,7 +79,7 @@ Implementation status below means code/scenes exist on `playable-v01`; Godot run
 - [x] Add coordinate conversion and screen placement — runtime verified.
 - [x] Add movement highlighting and click-to-move — runtime verified.
 - [x] Add basic attack and targeting — runtime verified through a resolved attack attempt.
-- [x] Add selected-unit HUD and battle feedback — runtime verified; clickable End Turn verified.
+- [x] Add selected-unit HUD and battle feedback — runtime verified; FFT-style command-menu refactor implemented, runtime verification pending.
 - [x] Add simplified enemy AI — runtime verified through automatic enemy turns and round rollover.
 - [ ] Add dedicated camera controls if playtesting shows they are needed.
 - [x] Allow battlefield clicks through noninteractive HUD — runtime verified.
@@ -95,6 +95,15 @@ Implementation status below means code/scenes exist on `playable-v01`; Godot run
 - [x] Results overlay with retry — success/failure results and clickable retry runtime verified.
 - [ ] Minimal CODE/morale integration
 - [ ] Optional surrender/recruitment if schedule permits
+
+## Command-system refinement
+
+- [x] Separate normal Attack from Skills — implemented, runtime verification pending.
+- [x] Add explicit Move / Attack / Skills / Item / Interact / Wait commands — implemented, runtime verification pending.
+- [x] Add one prototype special skill per crew member — implemented, runtime verification pending.
+- [ ] Add multiple learnable skills per role and progression rules.
+- [ ] Add item inventory and item targeting.
+- [ ] Add action/skill confirmation and richer target preview.
 
 ## Content sprint
 
