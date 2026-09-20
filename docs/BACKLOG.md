@@ -1,10 +1,10 @@
 # The Ledger — Development Backlog
 
-Last reconciled: September 19, 2026
+Last reconciled: September 20, 2026
 
 ## Working rules
 
-- Completed work is committed to `master` at Sean's request.
+- Active vertical-slice work is committed to `playable-v01`; merge strategy will be decided after validation.
 - Current design lives in `docs/design/`.
 - Recovered files are historical sources and must be reconciled before use.
 - Netlify is not used for the current desktop build.
@@ -79,7 +79,7 @@ Implementation status below means code/scenes exist on `playable-v01`; Godot run
 - [x] Add coordinate conversion and screen placement — runtime verified.
 - [x] Add movement highlighting and click-to-move — runtime verified.
 - [x] Add basic attack and targeting — runtime verified through a resolved attack attempt.
-- [x] Add selected-unit HUD and battle feedback — runtime verified; FFT-style command-menu refactor implemented, runtime verification pending.
+- [x] Add selected-unit HUD and battle feedback — FFT-style command menu runtime verified through completed missions.
 - [x] Add simplified enemy AI — runtime verified through automatic enemy turns and round rollover.
 - [ ] Add dedicated camera controls if playtesting shows they are needed.
 - [x] Allow battlefield clicks through noninteractive HUD — runtime verified.
@@ -98,12 +98,12 @@ Implementation status below means code/scenes exist on `playable-v01`; Godot run
 
 ## Command-system refinement
 
-- [x] Separate normal Attack from Skills — implemented, runtime verification pending.
-- [x] Add explicit Move / Attack / Skills / Item / Interact / Wait commands — implemented, runtime verification pending.
-- [x] Add one prototype special skill per crew member — implemented, runtime verification pending.
+- [x] Separate normal Attack from Skills — runtime verified through completed missions.
+- [x] Add explicit Move / Attack / Skills / Item / Interact / Wait commands — runtime verified through completed missions.
+- [x] Add one prototype special skill per crew member — runtime verified.
 - [ ] Add multiple learnable skills per role and progression rules.
 - [ ] Add item inventory and item targeting.
-- [x] Add full attack/skill range overlays with stronger valid-target highlighting — implemented, runtime verification pending.
+- [x] Add full attack/skill range overlays with stronger valid-target highlighting — runtime verified.
 - [ ] Add action/skill confirmation and richer target preview.
 
 ## Content sprint
@@ -155,3 +155,34 @@ Implementation status below means code/scenes exist on `playable-v01`; Godot run
 - [ ] Three clean end-to-end runs
 - [ ] Trusted-circle playtest
 - [ ] itch.io package
+
+
+## Campaign architecture sprint
+
+- [x] Define FFT-inspired modern Role/Job system.
+- [x] Define generic and unique story recruitment framework.
+- [x] Define campaign cash, shop, equipment, and safehouse economy direction.
+- [x] Define T-style tone and controlled adult-language guide.
+- [x] Create unique-story-recruit framework document.
+- [x] Add RoleDefinition resource schema.
+- [x] Add ItemDefinition resource schema.
+- [x] Add RecruitProfile resource schema.
+- [x] Add ShopDefinition resource schema.
+- [x] Add first prototype safehouse supplier catalog.
+- [x] Add campaign cash / Heat / inventory / roster state to GameData — runtime verification pending.
+- [ ] Implement shop UI and purchase flow.
+- [ ] Implement equipment/loadout UI.
+- [ ] Implement role progression and Expertise earning.
+- [ ] Implement recruitment action / post-mission recruit flow.
+- [ ] Build broader unique story recruit roster.
+
+## Dialogue / story presentation sprint
+
+- [x] Add Mission 1 pre-battle dialogue content.
+- [x] Add Mission 1 briefing scene and title treatment — runtime verification pending.
+- [x] Add typewriter dialogue with finish-then-advance input — runtime verification pending.
+- [x] Route project startup through pre-battle briefing before battle — runtime verification pending.
+- [ ] Add character portraits to dialogue.
+- [ ] Add battlefield-triggered mid-mission dialogue.
+- [ ] Add outcome-aware post-mission dialogue.
+- [ ] Add between-mission safehouse dialogue scenes.
