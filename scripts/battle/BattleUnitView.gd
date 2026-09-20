@@ -13,6 +13,8 @@ func _ready() -> void:
 	name_label.position = Vector2(-45, 18)
 	name_label.size = Vector2(90, 24)
 	name_label.add_theme_font_size_override("font_size", 13)
+	name_label.add_theme_color_override("font_outline_color", Color(0.05, 0.05, 0.05, 1.0))
+	name_label.add_theme_constant_override("outline_size", 4)
 	add_child(name_label)
 	queue_redraw()
 	hp_changed.connect(_on_hp_changed)
