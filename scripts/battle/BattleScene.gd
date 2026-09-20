@@ -20,6 +20,7 @@ var mission_result := ""
 var targeting_attack := false
 var basic_attack: Ability
 var sharpshooter_attack: Ability
+var breacher_attack: Ability
 var active_enemy: BattleUnit = null
 var last_message := "Secure the evidence and return to extraction."
 
@@ -28,6 +29,7 @@ func _ready() -> void:
 	_configure_graybox_map()
 	basic_attack = _make_basic_attack()
 	sharpshooter_attack = _make_sharpshooter_attack()
+	breacher_attack = _make_breacher_attack()
 	_spawn_demo_units()
 	turn_manager.turn_started.connect(_on_turn_started)
 	turn_manager.round_started.connect(_on_round_started)
@@ -121,6 +123,7 @@ func try_basic_attack(target: BattleUnit) -> Dictionary:
 		return {"success": false, "failure_reason": "invalid_target"}
 	var attack: Ability = _attack_for(selected_unit)
 	var result := AbilitySystem.execute(selected_unit, attack, target, grid, units)
+	_sync_unit_positions()
 	targeting_attack = false
 	highlighted_tiles.clear()
 	if bool(result.get("success", false)):
@@ -195,6 +198,7 @@ func _run_enemy_turn(enemy: BattleUnit) -> void:
 		return
 	if _can_attack(enemy, target):
 		var result := AbilitySystem.execute(enemy, basic_attack, target, grid, units)
+		_sync_unit_positions()
 		var damage := int(result.get("damage", 0))
 		last_message = ("%s missed %s." % [enemy.display_name, target.display_name]) if damage == 0 else ("%s attacked %s for %d damage." % [enemy.display_name, target.display_name, damage])
 	else:
@@ -203,6 +207,7 @@ func _run_enemy_turn(enemy: BattleUnit) -> void:
 		await get_tree().create_timer(0.25).timeout
 		if _can_attack(enemy, target):
 			var followup := AbilitySystem.execute(enemy, basic_attack, target, grid, units)
+			_sync_unit_positions()
 			var followup_damage := int(followup.get("damage", 0))
 			last_message = ("%s missed %s." % [enemy.display_name, target.display_name]) if followup_damage == 0 else ("%s attacked %s for %d damage." % [enemy.display_name, target.display_name, followup_damage])
 	_evaluate_mission()
@@ -270,6 +275,15 @@ func _spawn_unit(id: String, name_text: String, faction_name: String, pos: Vecto
 		unit.unit_type = "sharpshooter"
 		unit.base_aim = 96
 		unit.base_atk = 27
+	elif id == "dom":
+		unit.current_role = "breacher"
+		unit.unit_type = "breacher"
+		unit.base_hp = 180
+		unit.base_def = 36
+		unit.base_atk = 38
+		unit.base_aim = 78
+		unit.base_spd = 20
+		unit.base_mov = 3
 	units_root.add_child(unit)
 	unit.initialize_stats()
 	var placement := grid.place_unit(unit, pos)
@@ -312,10 +326,37 @@ func _make_sharpshooter_attack() -> Ability:
 	ability.can_crit = true
 	return ability
 
+func _make_breacher_attack() -> Ability:
+	var ability := Ability.new()
+	ability.ability_id = "breach_shot"
+	ability.display_name = "Breach Shot"
+	ability.grit_cost = 0
+	ability.range_min = 1
+	ability.range_max = 2
+	ability.targets = "enemy"
+	ability.requires_line_of_sight = true
+	ability.effect_type = "damage"
+	ability.base_power = 22
+	ability.stat_scaling = "atk"
+	ability.scaling_factor = 0.55
+	ability.can_crit = false
+	ability.pierces_cover = true
+	ability.knockback_tiles = 1
+	return ability
+
 func _attack_for(unit: BattleUnit) -> Ability:
-	if unit != null and unit.unit_id == "vic":
+	if unit == null:
+		return basic_attack
+	if unit.unit_id == "vic":
 		return sharpshooter_attack
+	if unit.unit_id == "dom":
+		return breacher_attack
 	return basic_attack
+
+func _sync_unit_positions() -> void:
+	for candidate in units:
+		if candidate is BattleUnit and grid.valid(candidate.grid_position):
+			candidate.position = grid_to_screen(candidate.grid_position)
 
 func _unit_near(point: Vector2) -> BattleUnit:
 	var nearest: BattleUnit = null
