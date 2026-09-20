@@ -246,8 +246,8 @@ func _spawn_unit(id: String, name_text: String, faction_name: String, pos: Vecto
 	unit.faction = faction_name
 	unit.base_spd = speed
 	unit.base_aim = 85
-	unit.base_hp = 100 if faction_name == "crew" else 65
-	unit.base_atk = 30 if faction_name == "crew" else 24
+	unit.base_hp = 130 if faction_name == "crew" else 55
+	unit.base_atk = 32 if faction_name == "crew" else 18
 	units_root.add_child(unit)
 	unit.initialize_stats()
 	var placement := grid.place_unit(unit, pos)
@@ -268,7 +268,7 @@ func _make_basic_attack() -> Ability:
 	ability.targets = "enemy"
 	ability.requires_line_of_sight = true
 	ability.effect_type = "damage"
-	ability.base_power = 18
+	ability.base_power = 16
 	ability.stat_scaling = "atk"
 	ability.scaling_factor = 0.45
 	ability.can_crit = false
