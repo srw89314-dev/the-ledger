@@ -161,6 +161,7 @@ static func _apply(
 		"grit_restored": 0,
 		"critical": false,
 		"status_applied": "",
+		"knockback": {},
 	}
 
 	if target.faction != user.faction and not _hit(user, target, ability, grid):
@@ -177,6 +178,12 @@ static func _apply(
 			result["critical"] = bool(damage_result["critical"])
 			if damage > 0:
 				target.take_damage(damage)
+				if ability.knockback_tiles > 0 and not target.is_downed:
+					result["knockback"] = grid.apply_knockback(
+						target,
+						user.grid_position,
+						ability.knockback_tiles
+					)
 		"code_damage":
 			var code_damage: int = maxi(1, ability.base_power + int(user.edge * 0.3))
 			result["code_damage"] = code_damage
