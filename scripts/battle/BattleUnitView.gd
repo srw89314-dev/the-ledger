@@ -34,8 +34,16 @@ func _draw() -> void:
 		draw_line(Vector2(-9, -9), Vector2(9, 9), Color.WHITE, 3.0)
 		draw_line(Vector2(9, -9), Vector2(-9, 9), Color.WHITE, 3.0)
 
-func _on_hp_changed(_old_val: int, _new_val: int) -> void:
+func _on_hp_changed(old_val: int, new_val: int) -> void:
 	queue_redraw()
+	if new_val >= old_val:
+		return
+	modulate = Color(1.0, 0.55, 0.55, 1.0)
+	scale = Vector2(1.12, 1.12)
+	var tween := create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(self, "modulate", Color.WHITE, 0.22)
+	tween.tween_property(self, "scale", Vector2.ONE, 0.22)
 
 func _on_unit_downed() -> void:
 	if name_label != null:
