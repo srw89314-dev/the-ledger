@@ -112,7 +112,7 @@ func _rebuild_list() -> void:
 		var button := Button.new()
 		button.custom_minimum_size = Vector2(260, 52)
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		var unlocked: bool = bool(entry.get("unlocked", false))
+		var unlocked: bool = _entry_is_unlocked(entry)
 		var display_name: String = str(entry.get("name", "Unknown")) if unlocked else "LOCKED INTEL"
 		var subtitle: String = str(entry.get("subtitle", ""))
 		button.text = "%s\n%s" % [display_name, subtitle]
@@ -127,7 +127,7 @@ func _rebuild_list() -> void:
 
 func _show_entry(entry: Dictionary) -> void:
 	selected_id = str(entry.get("id", ""))
-	var unlocked: bool = bool(entry.get("unlocked", false))
+	var unlocked: bool = _entry_is_unlocked(entry)
 
 	if not unlocked:
 		name_label.text = "LOCKED INTEL"
@@ -176,3 +176,8 @@ func _clear_profile() -> void:
 	status_label.text = ""
 	summary_label.text = ""
 	notes_label.text = ""
+
+
+func _entry_is_unlocked(entry: Dictionary) -> bool:
+	var entry_id: String = str(entry.get("id", ""))
+	return bool(entry.get("unlocked", false)) or GameData.dossier_is_unlocked(entry_id)
