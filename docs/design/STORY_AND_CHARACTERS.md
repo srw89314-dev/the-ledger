@@ -60,7 +60,7 @@ Recovered demo material uses CSD agents as tactical opposition. The full name, e
 - Reyes identity and ongoing importance
 - Meaning and structure of CSD
 - Calloway leadership and crimes
-- Demo location
+- Demo location — working vertical-slice location is Calloway Records Annex; final story canon remains adjustable
 - Exact evidence being recovered
 - Consequences of success and failure
 - Nolan Cross reference found in the recovered post-demo roadmap
