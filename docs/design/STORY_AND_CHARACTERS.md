@@ -20,7 +20,9 @@ The protagonist and crew leader. Current prototype statistics and dialogue exist
 
 ### Vic
 
-A demo crew member. Mechanical prototype values exist. Character identity, relationships, and voice require creative definition.
+A demo crew member. Character identity, relationships, and voice require creative definition.
+
+Current playable-prototype combat role: **Sharpshooter**. This is a mechanical role for testing long-range tactics and is not locked story canon yet.
 
 ### Dom
 
