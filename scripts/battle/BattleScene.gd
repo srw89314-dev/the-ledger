@@ -41,10 +41,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			end_current_turn()
 			return
 		if event.keycode == KEY_A and selected_unit != null:
-			targeting_attack = true
-			highlighted_tiles.clear()
-			last_message = "Attack mode: click a hostile within range and line of sight."
-			queue_redraw()
+			begin_attack_mode()
 			return
 		if event.keycode == KEY_F and selected_unit != null:
 			try_collect_evidence(selected_unit)
@@ -87,6 +84,14 @@ func clear_selection() -> void:
 	selected_unit = null
 	targeting_attack = false
 	highlighted_tiles.clear()
+	queue_redraw()
+
+func begin_attack_mode() -> void:
+	if battle_finished or selected_unit == null or not selected_unit.can_act():
+		return
+	targeting_attack = true
+	highlighted_tiles.clear()
+	last_message = "Attack mode: click a hostile within range and line of sight."
 	queue_redraw()
 
 func try_move_selected(destination: Vector2i) -> Dictionary:
@@ -327,6 +332,10 @@ func _draw() -> void:
 				fill = Color(0.12, 0.35, 0.25, 1.0)
 			elif str(tile.get("evidence_id", "")) != "":
 				fill = Color(0.55, 0.43, 0.12, 1.0)
+			elif int(tile.get("type", BattleGrid.TileType.OPEN)) == BattleGrid.TileType.COVER_HALF:
+				fill = Color(0.20, 0.28, 0.34, 1.0)
+			elif int(tile.get("type", BattleGrid.TileType.OPEN)) == BattleGrid.TileType.COVER_FULL:
+				fill = Color(0.15, 0.20, 0.28, 1.0)
 			elif int(tile.get("type", BattleGrid.TileType.OPEN)) == BattleGrid.TileType.BLOCKED:
 				fill = Color(0.10, 0.10, 0.11, 1.0)
 			elif int(tile.get("type", BattleGrid.TileType.OPEN)) == BattleGrid.TileType.DIFFICULT:
@@ -339,6 +348,10 @@ func _draw() -> void:
 					fill = Color(0.48, 0.12, 0.12, 1.0)
 			draw_colored_polygon(points, fill)
 			draw_polyline(PackedVector2Array([points[0],points[1],points[2],points[3],points[0]]), Color(0.55,0.58,0.60,1.0), 1.0)
+			if bool(tile.get("extraction", false)):
+				draw_circle(center, 4.0, Color(0.35, 0.95, 0.55, 1.0))
+			elif str(tile.get("evidence_id", "")) != "":
+				draw_circle(center, 6.0, Color(1.0, 0.78, 0.18, 1.0))
 
 	if selected_unit != null:
 		draw_circle(selected_unit.position, 20.0, Color(0.95, 0.85, 0.25, 1.0), false, 3.0)
