@@ -50,7 +50,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		wants_advance = true
 
 	if wants_advance:
-		_advance()
+		if _dialogue_box != null and _dialogue_box.has_method("is_typing") and _dialogue_box.is_typing():
+			_dialogue_box.complete_current_line()
+		else:
+			_advance()
 		get_viewport().set_input_as_handled()
 
 
