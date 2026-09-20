@@ -1,0 +1,44 @@
+{
+  "shop_id": "safehouse_supplier",
+  "display_name": "Private Supplier",
+  "vendor_name": "TBD",
+  "status": "prototype_catalog",
+  "cash_currency": "$",
+  "inventory": [
+    {
+      "item_id": "concealable_vest",
+      "name": "Concealable Vest",
+      "category": "protection",
+      "price": 1200,
+      "description": "Low-profile ballistic protection designed to disappear under tailored clothing."
+    },
+    {
+      "item_id": "red_dot_optic",
+      "name": "Red-Dot Optic",
+      "category": "accessory",
+      "price": 650,
+      "description": "Compact optic that improves target acquisition without adding much bulk."
+    },
+    {
+      "item_id": "trauma_kit",
+      "name": "Trauma Kit",
+      "category": "consumable",
+      "price": 450,
+      "description": "Professional emergency medical kit for stabilizing serious injuries in the field."
+    },
+    {
+      "item_id": "breaching_rounds",
+      "name": "Breaching Rounds",
+      "category": "utility",
+      "price": 800,
+      "description": "Specialized ammunition intended for locks, barriers, and close-range entry work."
+    },
+    {
+      "item_id": "encrypted_radio",
+      "name": "Encrypted Radio",
+      "category": "accessory",
+      "price": 950,
+      "description": "Secure short-range communications hardware for coordinated operations."
+    }
+  ]
+}
