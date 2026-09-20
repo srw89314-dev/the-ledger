@@ -103,6 +103,7 @@ Implementation status below means code/scenes exist on `playable-v01`; Godot run
 - [x] Add one prototype special skill per crew member — implemented, runtime verification pending.
 - [ ] Add multiple learnable skills per role and progression rules.
 - [ ] Add item inventory and item targeting.
+- [x] Add full attack/skill range overlays with stronger valid-target highlighting — implemented, runtime verification pending.
 - [ ] Add action/skill confirmation and richer target preview.
 
 ## Content sprint
