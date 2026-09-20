@@ -13,6 +13,7 @@ var heat: int = 0
 var inventory: Dictionary = {}
 var roster: Array[String] = ["knox", "vic", "dom"]
 var completed_missions: Array[String] = []
+var unlocked_dossiers: Array[String] = ["knox", "vic", "dom", "reyes", "csd", "calloway", "willis_org"]
 
 func add_cash(amount: int) -> void:
 	cash = max(0, cash + amount)
@@ -54,3 +55,11 @@ func add_to_roster(unit_id: String) -> void:
 func mark_mission_complete(mission_id: String) -> void:
 	if not mission_id.is_empty() and not completed_missions.has(mission_id):
 		completed_missions.append(mission_id)
+
+
+func reveal_dossier(entry_id: String) -> void:
+	if not entry_id.is_empty() and not unlocked_dossiers.has(entry_id):
+		unlocked_dossiers.append(entry_id)
+
+func dossier_is_unlocked(entry_id: String) -> bool:
+	return unlocked_dossiers.has(entry_id)
