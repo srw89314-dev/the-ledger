@@ -1,6 +1,6 @@
 # The Ledger — Development Backlog
 
-Last reconciled: September 18, 2026
+Last reconciled: September 19, 2026
 
 ## Working rules
 
@@ -86,12 +86,12 @@ Implementation status below means code/scenes exist on `playable-v01`; Godot run
 
 ## Objective sprint
 
-- [x] Evidence interaction — explicit Interact action implemented; runtime verification pending.
+- [x] Evidence interaction — explicit Interact action runtime verified.
 - [x] Extraction area — implemented and visually verified; success-flow verification pending.
 - [x] Objective tracker — implemented; runtime verification pending for secured state.
 - [x] Evidence-based mission success — implemented; runtime verification pending.
-- [x] Failure when objective completion becomes impossible — implemented; runtime verification pending.
-- [x] Results overlay with retry — implemented; runtime verification pending.
+- [x] Failure when objective completion becomes impossible — runtime verified.
+- [x] Results overlay with retry — failure result and clickable retry runtime verified.
 - [ ] Minimal CODE/morale integration
 - [ ] Optional surrender/recruitment if schedule permits
 
