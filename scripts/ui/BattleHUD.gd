@@ -7,6 +7,10 @@ extends CanvasLayer
 @onready var attack_button: Button = $Panel/Margin/VBox/Actions/Attack
 @onready var interact_button: Button = $Panel/Margin/VBox/Actions/Interact
 @onready var end_turn_button: Button = $Panel/Margin/VBox/Actions/EndTurn
+@onready var result_panel: PanelContainer = $ResultPanel
+@onready var result_title: Label = $ResultPanel/Margin/VBox/Title
+@onready var result_message: Label = $ResultPanel/Margin/VBox/Message
+@onready var retry_button: Button = $ResultPanel/Margin/VBox/Retry
 
 var battle
 
@@ -14,6 +18,7 @@ func _ready() -> void:
 	attack_button.pressed.connect(_on_attack_pressed)
 	interact_button.pressed.connect(_on_interact_pressed)
 	end_turn_button.pressed.connect(_on_end_turn_pressed)
+	retry_button.pressed.connect(_on_retry_pressed)
 
 func bind(scene) -> void:
 	battle = scene
@@ -43,7 +48,8 @@ func _process(_delta: float) -> void:
 		selected_text
 	]
 
-	var evidence: String = "SECURED" if battle.secured_evidence.has("EVIDENCE_A") else "NOT SECURED"
+	var evidence_secured: bool = battle.secured_evidence.has("EVIDENCE_A")
+	var evidence: String = "SECURED" if evidence_secured else "NOT SECURED"
 	objective_label.text = "OBJECTIVE: Secure evidence [%s] and return to green extraction.\n%s" % [
 		evidence,
 		battle.last_message
@@ -51,11 +57,24 @@ func _process(_delta: float) -> void:
 
 	var player_turn: bool = current != null and current.faction == "crew" and not battle.battle_finished
 	attack_button.disabled = not player_turn or selected == null or not selected.can_act()
-	interact_button.disabled = not player_turn or selected == null
+	interact_button.disabled = (
+		not player_turn
+		or selected == null
+		or not battle.grid.has_evidence(selected.grid_position)
+		or not selected.can_act()
+	)
 	end_turn_button.disabled = not player_turn
 
+	result_panel.visible = battle.battle_finished
 	if battle.battle_finished:
-		help_label.text = "MISSION %s — Press R to retry" % battle.mission_result.to_upper()
+		var success: bool = battle.mission_result == "success"
+		result_title.text = "MISSION COMPLETE" if success else "MISSION FAILED"
+		result_message.text = (
+			"Evidence secured. Crew extracted. Calloway takes the hit."
+			if success
+			else "The crew can no longer complete the objective."
+		)
+		help_label.text = "Mission over — retry with the button below or press R."
 	else:
 		help_label.text = "Mouse: move/target | Buttons or A/F/E: actions"
 
@@ -70,3 +89,7 @@ func _on_interact_pressed() -> void:
 func _on_end_turn_pressed() -> void:
 	if battle != null:
 		battle.end_current_turn()
+
+func _on_retry_pressed() -> void:
+	if battle != null:
+		battle.retry_battle()
