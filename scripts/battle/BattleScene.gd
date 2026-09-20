@@ -19,6 +19,7 @@ var battle_finished := false
 var mission_result := ""
 var targeting_attack := false
 var basic_attack: Ability
+var active_enemy: BattleUnit = null
 var last_message := "Secure the evidence and return to extraction."
 
 func _ready() -> void:
@@ -173,12 +174,19 @@ func _on_round_started(_round_number: int) -> void:
 func _run_enemy_turn(enemy: BattleUnit) -> void:
 	if battle_finished:
 		return
+	active_enemy = enemy
+	queue_redraw()
+	await get_tree().create_timer(0.35).timeout
 	if enemy == null or enemy.is_downed or enemy.is_surrendered:
+		active_enemy = null
+		queue_redraw()
 		turn_manager.advance_turn()
 		return
 	var target := _nearest_crew(enemy)
 	if target == null:
 		_evaluate_mission()
+		active_enemy = null
+		queue_redraw()
 		if not battle_finished:
 			turn_manager.advance_turn()
 		return
@@ -188,11 +196,16 @@ func _run_enemy_turn(enemy: BattleUnit) -> void:
 		last_message = ("%s missed %s." % [enemy.display_name, target.display_name]) if damage == 0 else ("%s attacked %s for %d damage." % [enemy.display_name, target.display_name, damage])
 	else:
 		_move_enemy_toward(enemy, target)
+		queue_redraw()
+		await get_tree().create_timer(0.25).timeout
 		if _can_attack(enemy, target):
 			var followup := AbilitySystem.execute(enemy, basic_attack, target, grid, units)
 			var followup_damage := int(followup.get("damage", 0))
 			last_message = ("%s missed %s." % [enemy.display_name, target.display_name]) if followup_damage == 0 else ("%s attacked %s for %d damage." % [enemy.display_name, target.display_name, followup_damage])
 	_evaluate_mission()
+	await get_tree().create_timer(0.30).timeout
+	active_enemy = null
+	queue_redraw()
 	if not battle_finished:
 		turn_manager.advance_turn()
 
@@ -364,3 +377,5 @@ func _draw() -> void:
 
 	if selected_unit != null:
 		draw_circle(selected_unit.position, 20.0, Color(0.95, 0.85, 0.25, 1.0), false, 3.0)
+	if active_enemy != null and not active_enemy.is_downed:
+		draw_circle(active_enemy.position, 20.0, Color(1.0, 0.35, 0.25, 1.0), false, 3.0)
