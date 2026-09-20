@@ -2,10 +2,14 @@ extends Node
 
 const PRE_BATTLE_SCENE := preload("res://scenes/main/PreBattleScene.tscn")
 const BATTLE_SCENE := preload("res://scenes/battle/BattleScene.tscn")
+const LEDGER_SCENE := preload("res://scenes/ui/LedgerScreen.tscn")
 
 var current_scene: Node = null
+var ledger_screen: Node = null
 
 func _ready() -> void:
+	ledger_screen = LEDGER_SCENE.instantiate()
+	add_child(ledger_screen)
 	_show_pre_battle()
 
 func _show_pre_battle() -> void:
