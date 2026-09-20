@@ -10,20 +10,20 @@ func _ready() -> void:
 
 func _show_pre_battle() -> void:
 	_clear_current_scene()
-	var briefing := PRE_BATTLE_SCENE.instantiate()
+	var briefing: Node = PRE_BATTLE_SCENE.instantiate()
 	current_scene = briefing
 	add_child(briefing)
-	briefing.briefing_finished.connect(_on_briefing_finished)
+	briefing.connect("briefing_finished", _on_briefing_finished)
 
 func _on_briefing_finished() -> void:
 	_show_battle()
 
 func _show_battle() -> void:
 	_clear_current_scene()
-	var battle := BATTLE_SCENE.instantiate()
+	var battle: Node = BATTLE_SCENE.instantiate()
 	current_scene = battle
 	add_child(battle)
-	var hud = battle.get_node_or_null("BattleHUD")
+	var hud: Node = battle.get_node_or_null("BattleHUD")
 	if hud != null and hud.has_method("bind"):
 		hud.bind(battle)
 
