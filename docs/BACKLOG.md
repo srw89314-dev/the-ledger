@@ -127,6 +127,22 @@ Implementation status below means code/scenes exist on `playable-v01`; Godot run
 - [ ] End-of-demo screen
 - [ ] Retry, replay, quit, and pause
 
+## Vertical-slice identity
+
+- [x] Define Knox / Vic / Dom prototype visual identities.
+- [x] Define Calloway Records Annex as the Mission 1 working environment.
+- [x] Create character and environment art integration folders.
+- [x] Add optional character sprite hook with prototype marker fallback — runtime verification pending.
+- [ ] Create first Knox gameplay sprite.
+- [ ] Create first Vic gameplay sprite.
+- [ ] Create first Dom gameplay sprite.
+- [ ] Create CSD enemy gameplay sprite.
+- [ ] Replace gray-box floor with environment floor art.
+- [ ] Add real half-cover/full-cover props.
+- [ ] Add evidence prop.
+- [ ] Add extraction/getaway visual.
+- [ ] Add first lighting/color pass.
+
 ## Presentation and release
 
 - [ ] Character and environment art
