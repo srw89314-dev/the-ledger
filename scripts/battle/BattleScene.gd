@@ -19,6 +19,7 @@ var battle_finished := false
 var mission_result := ""
 var targeting_attack := false
 var basic_attack: Ability
+var sharpshooter_attack: Ability
 var active_enemy: BattleUnit = null
 var last_message := "Secure the evidence and return to extraction."
 
@@ -26,6 +27,7 @@ func _ready() -> void:
 	grid.configure(GRID_WIDTH, GRID_HEIGHT)
 	_configure_graybox_map()
 	basic_attack = _make_basic_attack()
+	sharpshooter_attack = _make_sharpshooter_attack()
 	_spawn_demo_units()
 	turn_manager.turn_started.connect(_on_turn_started)
 	turn_manager.round_started.connect(_on_round_started)
@@ -117,7 +119,8 @@ func try_basic_attack(target: BattleUnit) -> Dictionary:
 		last_message = "Invalid attack target."
 		queue_redraw()
 		return {"success": false, "failure_reason": "invalid_target"}
-	var result := AbilitySystem.execute(selected_unit, basic_attack, target, grid, units)
+	var attack: Ability = _attack_for(selected_unit)
+	var result := AbilitySystem.execute(selected_unit, attack, target, grid, units)
 	targeting_attack = false
 	highlighted_tiles.clear()
 	if bool(result.get("success", false)):
@@ -224,12 +227,13 @@ func _move_enemy_toward(enemy: BattleUnit, target: BattleUnit) -> void:
 		enemy.position = grid_to_screen(enemy.grid_position)
 
 func _can_attack(attacker: BattleUnit, target: BattleUnit) -> bool:
-	var distance := grid.grid_distance(attacker.grid_position, target.grid_position)
+	var attack: Ability = _attack_for(attacker)
+	var distance: int = grid.grid_distance(attacker.grid_position, target.grid_position)
 	return (
-		attacker.is_ability_ready(basic_attack)
-		and distance >= basic_attack.range_min
-		and distance <= basic_attack.range_max
-		and (not basic_attack.requires_line_of_sight or grid.has_line_of_sight(attacker.grid_position, target.grid_position))
+		attacker.is_ability_ready(attack)
+		and distance >= attack.range_min
+		and distance <= attack.range_max
+		and (not attack.requires_line_of_sight or grid.has_line_of_sight(attacker.grid_position, target.grid_position))
 	)
 
 func _nearest_crew(enemy: BattleUnit) -> BattleUnit:
@@ -261,6 +265,11 @@ func _spawn_unit(id: String, name_text: String, faction_name: String, pos: Vecto
 	unit.base_aim = 85
 	unit.base_hp = 130 if faction_name == "crew" else 55
 	unit.base_atk = 32 if faction_name == "crew" else 18
+	if id == "vic":
+		unit.current_role = "sharpshooter"
+		unit.unit_type = "sharpshooter"
+		unit.base_aim = 96
+		unit.base_atk = 27
 	units_root.add_child(unit)
 	unit.initialize_stats()
 	var placement := grid.place_unit(unit, pos)
@@ -286,6 +295,27 @@ func _make_basic_attack() -> Ability:
 	ability.scaling_factor = 0.45
 	ability.can_crit = false
 	return ability
+
+func _make_sharpshooter_attack() -> Ability:
+	var ability := Ability.new()
+	ability.ability_id = "sharpshooter_attack"
+	ability.display_name = "Precision Shot"
+	ability.grit_cost = 0
+	ability.range_min = 2
+	ability.range_max = 7
+	ability.targets = "enemy"
+	ability.requires_line_of_sight = true
+	ability.effect_type = "damage"
+	ability.base_power = 14
+	ability.stat_scaling = "atk"
+	ability.scaling_factor = 0.40
+	ability.can_crit = true
+	return ability
+
+func _attack_for(unit: BattleUnit) -> Ability:
+	if unit != null and unit.unit_id == "vic":
+		return sharpshooter_attack
+	return basic_attack
 
 func _unit_near(point: Vector2) -> BattleUnit:
 	var nearest: BattleUnit = null
