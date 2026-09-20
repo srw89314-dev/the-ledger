@@ -6,6 +6,10 @@ const GRID_HEIGHT := 10
 const TILE_WIDTH := 64.0
 const TILE_HEIGHT := 32.0
 const UNIT_SCENE := preload("res://scenes/characters/BattleUnit.tscn")
+const KNOX_SPRITE := preload("res://assets/characters/knox/knox_idle.svg")
+const VIC_SPRITE := preload("res://assets/characters/vic/vic_idle.svg")
+const DOM_SPRITE := preload("res://assets/characters/dom/dom_idle.svg")
+const CSD_SPRITE := preload("res://assets/characters/csd/csd_agent.svg")
 
 @onready var grid: BattleGrid = $BattleGrid
 @onready var units_root: Node2D = $Units
@@ -473,6 +477,8 @@ func _spawn_unit(id: String, name_text: String, faction_name: String, pos: Vecto
 		unit.base_spd = 20
 		unit.base_mov = 3
 
+	if unit is BattleUnitView:
+		(unit as BattleUnitView).sprite_texture = _sprite_for_unit(id, faction_name)
 	units_root.add_child(unit)
 	unit.initialize_stats()
 	var placement: Dictionary = grid.place_unit(unit, pos)
@@ -482,6 +488,17 @@ func _spawn_unit(id: String, name_text: String, faction_name: String, pos: Vecto
 		return
 	unit.position = grid_to_screen(pos)
 	units.append(unit)
+
+func _sprite_for_unit(id: String, faction_name: String) -> Texture2D:
+	if id == "knox":
+		return KNOX_SPRITE
+	if id == "vic":
+		return VIC_SPRITE
+	if id == "dom":
+		return DOM_SPRITE
+	if faction_name != "crew":
+		return CSD_SPRITE
+	return null
 
 func _create_combat_abilities() -> void:
 	basic_attack = _make_damage_ability("basic_attack", "Sidearm", 1, 3, 16, 0.45, 0)
@@ -634,28 +651,28 @@ func _draw() -> void:
 				center + Vector2(-TILE_WIDTH * 0.5, 0),
 			])
 
-			var fill := Color(0.18, 0.20, 0.22, 1.0)
+			var fill := Color(0.18, 0.20, 0.22, 0.52)
 			var tile: Dictionary = grid.get_tile(pos)
 
 			if bool(tile.get("extraction", false)):
-				fill = Color(0.12, 0.35, 0.25, 1.0)
+				fill = Color(0.12, 0.35, 0.25, 0.72)
 			elif str(tile.get("evidence_id", "")) != "":
-				fill = Color(0.55, 0.43, 0.12, 1.0)
+				fill = Color(0.55, 0.43, 0.12, 0.72)
 			elif int(tile.get("type", BattleGrid.TileType.OPEN)) == BattleGrid.TileType.COVER_HALF:
-				fill = Color(0.20, 0.28, 0.34, 1.0)
+				fill = Color(0.20, 0.28, 0.34, 0.62)
 			elif int(tile.get("type", BattleGrid.TileType.OPEN)) == BattleGrid.TileType.COVER_FULL:
-				fill = Color(0.15, 0.20, 0.28, 1.0)
+				fill = Color(0.15, 0.20, 0.28, 0.62)
 			elif int(tile.get("type", BattleGrid.TileType.OPEN)) == BattleGrid.TileType.BLOCKED:
-				fill = Color(0.10, 0.10, 0.11, 1.0)
+				fill = Color(0.10, 0.10, 0.11, 0.72)
 			elif int(tile.get("type", BattleGrid.TileType.OPEN)) == BattleGrid.TileType.DIFFICULT:
-				fill = Color(0.28, 0.24, 0.20, 1.0)
+				fill = Color(0.28, 0.24, 0.20, 0.62)
 
 			if action_mode == "move" and pos in highlighted_tiles:
 				fill = fill.lightened(0.25)
 			elif action_mode == "target" and pos in range_preview_tiles:
-				fill = Color(0.34, 0.16, 0.16, 1.0)
+				fill = Color(0.34, 0.16, 0.16, 0.72)
 				if pos in highlighted_tiles:
-					fill = Color(0.68, 0.12, 0.12, 1.0)
+					fill = Color(0.68, 0.12, 0.12, 0.88)
 
 			draw_colored_polygon(points, fill)
 			draw_polyline(
