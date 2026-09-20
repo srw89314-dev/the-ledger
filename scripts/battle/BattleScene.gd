@@ -224,8 +224,8 @@ func _nearest_crew(enemy: BattleUnit) -> BattleUnit:
 
 func _spawn_demo_units() -> void:
 	_spawn_unit("knox", "Knox", "crew", Vector2i(1,8), 32)
-	_spawn_unit("vic", "Vic", "crew", Vector2i(2,8), 28)
-	_spawn_unit("dom", "Dom", "crew", Vector2i(1,7), 24)
+	_spawn_unit("vic", "Vic", "crew", Vector2i(2,7), 28)
+	_spawn_unit("dom", "Dom", "crew", Vector2i(1,6), 24)
 	_spawn_unit("csd_1", "CSD-1", "csd", Vector2i(7,5), 22)
 	_spawn_unit("csd_2", "CSD-2", "csd", Vector2i(9,3), 20)
 	_spawn_unit("csd_3", "CSD-3", "csd", Vector2i(10,6), 18)
