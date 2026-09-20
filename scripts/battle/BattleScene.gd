@@ -297,7 +297,6 @@ func end_current_turn() -> void:
 		return
 	var ending: BattleUnit = turn_manager.current_unit()
 	if ending != null:
-		ending.end_turn()
 		last_message = "%s waited." % ending.display_name
 	clear_selection()
 	turn_manager.advance_turn()
