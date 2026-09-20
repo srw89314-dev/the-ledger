@@ -62,7 +62,7 @@ Last reconciled: September 18, 2026
 - [ ] Run all three headless test scripts on Sean's Dell.
 - [ ] Record the output and fix any parser/runtime failures.
 
-- [ ] Run Godot parser/import validation.
+- [x] Run Godot parser/import validation — clean editor load verified on Dell Sept. 19, 2026.
 - [ ] Run the dialogue scene.
 - [ ] Exercise BattleUnit and status effects.
 - [ ] Exercise AbilitySystem with the completed grid.
@@ -72,26 +72,26 @@ Last reconciled: September 18, 2026
 
 Implementation status below means code/scenes exist on `playable-v01`; Godot runtime verification is still pending.
 
-- [x] Create BattleGrid scene and isometric visualization — implemented, unverified.
-- [x] Create BattleUnit scene with placeholder marker and HP visualization — implemented, unverified.
-- [x] Create BattleScene — implemented, unverified.
-- [x] Spawn Knox, Vic, Dom, and three test enemies — implemented, unverified.
-- [x] Add coordinate conversion and screen placement — implemented, unverified.
-- [x] Add movement highlighting and click-to-move — implemented, unverified.
-- [x] Add basic attack and targeting — implemented, unverified.
-- [x] Add selected-unit HUD and battle feedback — implemented, unverified.
-- [x] Add simplified enemy AI — implemented, unverified.
+- [x] Create BattleGrid scene and isometric visualization — runtime verified.
+- [x] Create BattleUnit scene with placeholder marker and HP visualization — runtime verified.
+- [x] Create BattleScene — runtime verified.
+- [x] Spawn Knox, Vic, Dom, and three test enemies — runtime verified.
+- [x] Add coordinate conversion and screen placement — runtime verified.
+- [x] Add movement highlighting and click-to-move — runtime verified.
+- [x] Add basic attack and targeting — runtime verified through a resolved attack attempt.
+- [x] Add selected-unit HUD and battle feedback — runtime verified; clickable End Turn verified.
+- [x] Add simplified enemy AI — runtime verified through automatic enemy turns and round rollover.
 - [ ] Add dedicated camera controls if playtesting shows they are needed.
 - [ ] Expand to six enemies after the loop is stable.
 
 ## Objective sprint
 
-- [ ] Evidence interaction
-- [ ] Extraction area
-- [ ] Objective tracker
-- [ ] Evidence-based mission success
-- [ ] Failure when objective completion becomes impossible
-- [ ] Results screen
+- [x] Evidence interaction — explicit Interact action implemented; runtime verification pending.
+- [x] Extraction area — implemented and visually verified; success-flow verification pending.
+- [x] Objective tracker — implemented; runtime verification pending for secured state.
+- [x] Evidence-based mission success — implemented; runtime verification pending.
+- [x] Failure when objective completion becomes impossible — implemented; runtime verification pending.
+- [x] Results overlay with retry — implemented; runtime verification pending.
 - [ ] Minimal CODE/morale integration
 - [ ] Optional surrender/recruitment if schedule permits
 
