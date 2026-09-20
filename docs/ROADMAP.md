@@ -79,6 +79,18 @@
 
 **Gate:** The entire demo runs from launch to ending outside the editor.
 
+## Milestone 5.5 — Vertical-slice identity
+
+- [x] Define prototype visual direction for Knox, Vic, and Dom.
+- [x] Define Mission 1 environment direction.
+- [x] Create art integration folders and sprite hook.
+- [ ] Produce first approved gameplay sprites for the crew.
+- [ ] Replace gray-box floor/cover with first environment art pass.
+- [ ] Add evidence and extraction props.
+- [ ] Apply first cohesive UI theme pass.
+
+**Gate:** A screenshot of Mission 1 reads as The Ledger rather than a generic gray-box tactics prototype.
+
 ## Milestone 6 — Presentation and accessibility
 
 - [ ] Replace critical placeholder art.
