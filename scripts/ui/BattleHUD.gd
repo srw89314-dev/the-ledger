@@ -113,7 +113,7 @@ func _process(_delta: float) -> void:
 			if success
 			else "The crew can no longer complete the objective."
 		)
-		help_label.text = "Mission over — retry with the button below or press R."
+		help_label.text = "Mission over — retry with the button below or press R.  Ledger [L]"
 	elif battle.action_mode == "move":
 		help_label.text = "MOVE: Click a highlighted tile. Esc cancels."
 	elif battle.action_mode == "target":
@@ -122,7 +122,7 @@ func _process(_delta: float) -> void:
 	elif battle.command_menu == "skills":
 		help_label.text = "SKILLS: Choose an ability or Back."
 	else:
-		help_label.text = "Choose: Move | Attack | Skills | Item | Interact | Wait"
+		help_label.text = "Choose: Move | Attack | Skills | Item | Interact | Wait    •    Ledger [L]"
 
 func _on_move_pressed() -> void:
 	if battle != null:
