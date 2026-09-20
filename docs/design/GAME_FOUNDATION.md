@@ -10,6 +10,12 @@ Beckett "Knox" Willis assembles a crew to expose Calloway Industrial Holdings. C
 
 Sean is the creative director and final decision-maker. Technical implementation may use documented defaults, but uncertain narrative or system decisions must be labeled rather than presented as established canon.
 
+## Structural north star
+
+The Ledger uses the campaign architecture of classic tactical RPGs such as Final Fantasy Tactics as inspiration: extensive dialogue, tactical missions, job progression, equipment, shops, money, generic recruits, unique story recruits, and between-mission party management.
+
+The setting and fiction remain original: a modern, sophisticated organized-crime family/network built around leverage, evidence, finance, law, intelligence, loyalty, and disciplined violence.
+
 ## Core pillars
 
 1. **Evidence over extermination** — Mission success is primarily tied to information, exposure, rescue, leverage, or extraction.
@@ -45,7 +51,7 @@ These definitions are sufficient for the demo. Full-game formulas and campaign c
 - Primary target: Windows desktop
 - Presentation: 2D isometric tactical map
 - Content architecture: Godot Resource data backed by reusable system scripts
-- Source control: GitHub repository `srw89314-dev/the-ledger`, branch `master`
+- Source control: GitHub repository `srw89314-dev/the-ledger`; current active development branch `playable-v01`
 
 ## Demo definition of success
 
@@ -63,7 +69,7 @@ The first demo is successful when a player can:
 ## Explicit non-goals for Demo 1
 
 - Full campaign progression
-- Complete economy and equipment systems
+- Complete economy and equipment UI (campaign foundations may exist)
 - Final art for every character
 - Large ability library
 - Branching narrative campaign
