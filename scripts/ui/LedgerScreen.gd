@@ -23,7 +23,7 @@ const CATEGORIES := ["allies", "enemies", "contacts", "organizations"]
 @onready var summary_label: Label = $Root/Margin/VBox/Body/ProfilePanel/ProfileMargin/Profile/Summary
 @onready var notes_label: RichTextLabel = $Root/Margin/VBox/Body/ProfilePanel/ProfileMargin/Profile/Notes
 
-var entries: Array = []
+var entries: Array[Dictionary] = []
 var active_category: String = "allies"
 var selected_id: String = ""
 
@@ -64,8 +64,11 @@ func _load_entries() -> void:
 		push_error("LedgerScreen: could not open dossier data.")
 		return
 	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	entries.clear()
 	if parsed is Array:
-		entries = parsed
+		for item in parsed:
+			if item is Dictionary:
+				entries.append(item)
 	else:
 		push_error("LedgerScreen: dossier data is not an array.")
 
@@ -101,10 +104,7 @@ func _rebuild_list() -> void:
 		child.queue_free()
 
 	var first_entry: Dictionary = {}
-	for item in entries:
-		if not (item is Dictionary):
-			continue
-		var entry: Dictionary = item
+	for entry: Dictionary in entries:
 		if str(entry.get("category", "")) != active_category:
 			continue
 		if first_entry.is_empty():
@@ -144,7 +144,10 @@ func _show_entry(entry: Dictionary) -> void:
 	affiliation_label.text = "AFFILIATION  •  %s" % str(entry.get("affiliation", "Unknown"))
 	status_label.text = "STATUS  •  %s" % str(entry.get("status", "Unknown"))
 	summary_label.text = str(entry.get("summary", ""))
-	var notes: Array = entry.get("notes", [])
+	var notes: Array = []
+	var raw_notes: Variant = entry.get("notes", [])
+	if raw_notes is Array:
+		notes = raw_notes
 	var note_text := "[b]KNOWN INTELLIGENCE[/b]\n"
 	if notes.is_empty():
 		note_text += "No additional intelligence recorded."
@@ -156,9 +159,12 @@ func _show_entry(entry: Dictionary) -> void:
 
 func _set_portrait(path: String, locked: bool) -> void:
 	if not path.is_empty() and ResourceLoader.exists(path):
-		portrait.texture = load(path)
-		portrait.visible = true
-		portrait_fallback.visible = false
+		var loaded: Resource = load(path)
+		if loaded is Texture2D:
+			portrait.texture = loaded as Texture2D
+			portrait.visible = true
+			portrait_fallback.visible = false
+			return
 	else:
 		portrait.texture = null
 		portrait.visible = false
