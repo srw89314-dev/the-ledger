@@ -33,13 +33,17 @@ func _process(_delta: float) -> void:
 	var selected_text: String = "No crew unit selected"
 
 	if selected != null:
-		selected_text = "%s  HP %d/%d  GRIT %d/%d  MOV %d" % [
+		var role_name: String = selected.current_role.capitalize()
+		var attack_range: int = battle._attack_for(selected).range_max
+		selected_text = "%s — %s | HP %d/%d  GRIT %d/%d  MOV %d  RNG %d" % [
 			selected.display_name,
+			role_name,
 			selected.current_hp,
 			selected.max_hp,
 			selected.current_grit,
 			selected.max_grit,
-			selected.movement_remaining
+			selected.movement_remaining,
+			attack_range
 		]
 
 	status_label.text = "Round %d | Turn: %s\n%s" % [
