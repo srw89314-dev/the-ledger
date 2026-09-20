@@ -21,6 +21,8 @@ The playable command menu is modeled after classic tactical-RPG command flow:
 
 Attack is always the unit's normal weapon attack. Skills are chosen separately from a skill submenu and may spend GRIT. Item is present in the interface before inventory content is implemented so the final command structure is established early.
 
+When Attack or a Skill enters target mode, the battlefield shows the full geometric min/max range for that ability. Tiles containing currently valid targets are emphasized more strongly. Cancelling or changing commands clears the preview.
+
 The interface must never offer actions that the unit cannot legally perform.
 
 ## Ability validation order
