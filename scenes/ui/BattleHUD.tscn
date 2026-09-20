@@ -9,8 +9,8 @@ script = ExtResource("1")
 mouse_filter = 2
 offset_left = 16.0
 offset_top = 16.0
-offset_right = 650.0
-offset_bottom = 172.0
+offset_right = 760.0
+offset_bottom = 216.0
 
 [node name="Margin" type="MarginContainer" parent="Panel"]
 mouse_filter = 2
@@ -30,22 +30,46 @@ text = "Battle status"
 mouse_filter = 2
 text = "Objective"
 
-[node name="Actions" type="HBoxContainer" parent="Panel/Margin/VBox"]
+[node name="Commands" type="HBoxContainer" parent="Panel/Margin/VBox"]
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Move" type="Button" parent="Panel/Margin/VBox/Commands"]
+text = "Move (M)"
+
+[node name="Attack" type="Button" parent="Panel/Margin/VBox/Commands"]
+text = "Attack (A)"
+
+[node name="Skills" type="Button" parent="Panel/Margin/VBox/Commands"]
+text = "Skills (S)"
+
+[node name="Item" type="Button" parent="Panel/Margin/VBox/Commands"]
+text = "Item (I)"
+
+[node name="Interact" type="Button" parent="Panel/Margin/VBox/Commands"]
+text = "Interact (F)"
+
+[node name="Wait" type="Button" parent="Panel/Margin/VBox/Commands"]
+text = "Wait (E)"
+
+[node name="SkillRow" type="HBoxContainer" parent="Panel/Margin/VBox"]
+visible = false
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="Attack" type="Button" parent="Panel/Margin/VBox/Actions"]
-text = "Attack (A)"
+[node name="Skill1" type="Button" parent="Panel/Margin/VBox/SkillRow"]
+text = "Skill"
 
-[node name="Interact" type="Button" parent="Panel/Margin/VBox/Actions"]
-text = "Interact (F)"
+[node name="SkillInfo" type="Label" parent="Panel/Margin/VBox/SkillRow"]
+mouse_filter = 2
+text = "Skill information"
 
-[node name="EndTurn" type="Button" parent="Panel/Margin/VBox/Actions"]
-text = "End Turn (E)"
+[node name="Back" type="Button" parent="Panel/Margin/VBox/SkillRow"]
+text = "Back"
 
 [node name="Help" type="Label" parent="Panel/Margin/VBox"]
 mouse_filter = 2
-text = "Controls"
+text = "Choose a command."
 
 [node name="ResultPanel" type="PanelContainer" parent="."]
 mouse_filter = 0
