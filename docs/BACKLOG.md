@@ -186,3 +186,27 @@ Implementation status below means code/scenes exist on `playable-v01`; Godot run
 - [ ] Add battlefield-triggered mid-mission dialogue.
 - [ ] Add outcome-aware post-mission dialogue.
 - [ ] Add between-mission safehouse dialogue scenes.
+
+
+## Ledger / dossier sprint
+
+- [x] Define the Ledger as a campaign intelligence system.
+- [x] Define shared portrait pipeline for dialogue and profiles.
+- [x] Add DossierEntry resource schema.
+- [x] Add OrganizationProfile resource schema for families and organizations.
+- [x] Add first data-driven dossier file.
+- [x] Add Allies / Enemies / Contacts / Organizations categories.
+- [x] Add locked-intel presentation.
+- [x] Add story-driven dossier reveal state in GameData.
+- [x] Build full-screen Ledger overlay — runtime verification pending.
+- [x] Pause gameplay while the Ledger is open — runtime verification pending.
+- [x] Add L / Esc open-close flow — runtime verification pending.
+- [x] Add Knox / Vic / Dom reusable portrait assets — runtime verification pending.
+- [x] Add speaker portraits to Mission 1 pre-battle dialogue — runtime verification pending.
+- [x] Add first Reyes and CSD unknown-profile art.
+- [x] Add Calloway and Willis organization entries.
+- [ ] Add relationship links between dossier entries.
+- [ ] Add mission/evidence links.
+- [ ] Add profile-update notifications when new intel is revealed.
+- [ ] Add unique portraits for named enemy leaders and bosses as they are introduced.
+- [ ] Add final main-antagonist profile only after that character is authored.
