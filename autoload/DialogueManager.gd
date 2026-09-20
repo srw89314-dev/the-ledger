@@ -65,7 +65,7 @@ func _advance() -> void:
 		return
 
 	var line: Dictionary = _lines[_line_index]
-	_dialogue_box.call("show_line", str(line.get("speaker", "")), str(line.get("text", "")))
+	_dialogue_box.call("show_line", str(line.get("speaker", "")), str(line.get("text", "")), str(line.get("portrait", "")))
 
 
 func _end_dialogue() -> void:
