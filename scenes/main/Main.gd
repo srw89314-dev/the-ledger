@@ -12,6 +12,14 @@ func _ready() -> void:
 	add_child(ledger_screen)
 	_show_pre_battle()
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_L:
+		if DialogueManager.is_dialogue_active:
+			return
+		if ledger_screen != null and ledger_screen.has_method("open_ledger"):
+			ledger_screen.call("open_ledger")
+			get_viewport().set_input_as_handled()
+
 func _show_pre_battle() -> void:
 	_clear_current_scene()
 	var briefing: Node = PRE_BATTLE_SCENE.instantiate()
