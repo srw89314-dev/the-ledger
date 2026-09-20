@@ -176,7 +176,7 @@ func _run_enemy_turn(enemy: BattleUnit) -> void:
 		return
 	active_enemy = enemy
 	queue_redraw()
-	await get_tree().create_timer(0.35).timeout
+	await get_tree().create_timer(1.35).timeout
 	if enemy == null or enemy.is_downed or enemy.is_surrendered:
 		active_enemy = null
 		queue_redraw()
