@@ -34,7 +34,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if battle_finished:
 		if event is InputEventKey and event.pressed and event.keycode == KEY_R:
-			get_tree().reload_current_scene()
+			retry_battle()
 		return
 	if event is InputEventKey and event.pressed:
 		if event.keycode == KEY_E:
@@ -102,7 +102,8 @@ func try_move_selected(destination: Vector2i) -> Dictionary:
 		selected_unit.position = grid_to_screen(selected_unit.grid_position)
 		last_message = "%s moved %d movement point(s)." % [selected_unit.display_name, int(result.get("cost", 0))]
 		highlighted_tiles = grid.movement_range(selected_unit)
-		try_collect_evidence(selected_unit)
+		if grid.has_evidence(selected_unit.grid_position):
+			last_message = "Evidence located. Use Interact (F) to secure it."
 		_evaluate_mission()
 		queue_redraw()
 	return result
@@ -130,13 +131,21 @@ func try_basic_attack(target: BattleUnit) -> Dictionary:
 func try_collect_evidence(unit: BattleUnit) -> String:
 	if unit == null or unit.faction != "crew":
 		return ""
-	var evidence_id := grid.collect_evidence(unit.grid_position)
+	if not grid.has_evidence(unit.grid_position):
+		last_message = "There is no evidence on this tile."
+		queue_redraw()
+		return ""
+	var evidence_id: String = grid.collect_evidence(unit.grid_position)
 	if evidence_id != "" and not secured_evidence.has(evidence_id):
 		secured_evidence.append(evidence_id)
+		unit.has_acted_this_turn = true
 		last_message = "%s secured the evidence. Return to extraction." % unit.display_name
 	_evaluate_mission()
 	queue_redraw()
 	return evidence_id
+
+func retry_battle() -> void:
+	get_tree().reload_current_scene()
 
 func end_current_turn() -> void:
 	if battle_finished:
