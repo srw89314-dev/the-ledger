@@ -50,8 +50,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		wants_advance = true
 
 	if wants_advance:
-		if _dialogue_box != null and _dialogue_box.has_method("is_typing") and _dialogue_box.is_typing():
-			_dialogue_box.complete_current_line()
+		if _dialogue_box != null and _dialogue_box.has_method("is_typing") and bool(_dialogue_box.call("is_typing")):
+			_dialogue_box.call("complete_current_line")
 		else:
 			_advance()
 		get_viewport().set_input_as_handled()
@@ -65,12 +65,12 @@ func _advance() -> void:
 		return
 
 	var line: Dictionary = _lines[_line_index]
-	_dialogue_box.show_line(line.get("speaker", ""), line.get("text", ""))
+	_dialogue_box.call("show_line", str(line.get("speaker", "")), str(line.get("text", "")))
 
 
 func _end_dialogue() -> void:
 	is_dialogue_active = false
 	_lines = []
 	_line_index = -1
-	_dialogue_box.hide_box()
+	_dialogue_box.call("hide_box")
 	dialogue_ended.emit()
