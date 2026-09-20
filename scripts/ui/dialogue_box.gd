@@ -1,8 +1,9 @@
 extends CanvasLayer
 
-@onready var _speaker_label: Label = $Root/Panel/Margin/VBox/SpeakerLabel
-@onready var _text_label: Label = $Root/Panel/Margin/VBox/TextLabel
-@onready var _continue_label: Label = $Root/Panel/Margin/VBox/ContinueLabel
+@onready var _portrait: TextureRect = $Root/Panel/Margin/Body/Portrait
+@onready var _speaker_label: Label = $Root/Panel/Margin/Body/Text/SpeakerLabel
+@onready var _text_label: Label = $Root/Panel/Margin/Body/Text/TextLabel
+@onready var _continue_label: Label = $Root/Panel/Margin/Body/Text/ContinueLabel
 
 var _full_text: String = ""
 var _typing: bool = false
@@ -13,10 +14,11 @@ func _ready() -> void:
 	visible = false
 	_continue_label.visible = false
 
-func show_line(speaker: String, text: String) -> void:
+func show_line(speaker: String, text: String, portrait_path: String = "") -> void:
 	_typing_token += 1
 	var token := _typing_token
 	_speaker_label.text = speaker.to_upper()
+	_set_portrait(portrait_path)
 	_full_text = text
 	_text_label.text = ""
 	_continue_label.visible = false
@@ -54,3 +56,12 @@ func hide_box() -> void:
 	_typing = false
 	_continue_label.visible = false
 	visible = false
+
+
+func _set_portrait(path: String) -> void:
+	if not path.is_empty() and ResourceLoader.exists(path):
+		_portrait.texture = load(path)
+		_portrait.visible = true
+	else:
+		_portrait.texture = null
+		_portrait.visible = false
