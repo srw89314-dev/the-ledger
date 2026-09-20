@@ -79,7 +79,7 @@ func _format_cash(value: int) -> String:
 	for i in range(raw.length() - 1, -1, -1):
 		if count > 0 and count % 3 == 0:
 			output = "," + output
-		output = raw[i] + output
+		output = raw.substr(i, 1) + output
 		count += 1
 	return output
 
