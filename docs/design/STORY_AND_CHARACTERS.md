@@ -26,7 +26,9 @@ Current playable-prototype combat role: **Sharpshooter**. This is a mechanical r
 
 ### Dom
 
-A demo crew member. Mechanical prototype values exist. Character identity, relationships, and voice require creative definition.
+A demo crew member. Character identity, relationships, and voice require creative definition.
+
+Current playable-prototype combat role: **Breacher**. Dom is the crew's bruiser/tank test role: highest HP and DEF, slower movement/initiative, lower accuracy, and a short-range Breach Shot that ignores cover and knocks targets back. This is a mechanical role for prototype testing and is not locked story canon yet.
 
 ### Reyes
 
