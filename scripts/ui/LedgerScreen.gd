@@ -165,11 +165,10 @@ func _set_portrait(path: String, locked: bool) -> void:
 			portrait.visible = true
 			portrait_fallback.visible = false
 			return
-	else:
-		portrait.texture = null
-		portrait.visible = false
-		portrait_fallback.visible = true
-		portrait_fallback.text = "CLASSIFIED" if locked else "ORGANIZATION"
+	portrait.texture = null
+	portrait.visible = false
+	portrait_fallback.visible = true
+	portrait_fallback.text = "CLASSIFIED" if locked else "ORGANIZATION"
 
 func _clear_profile() -> void:
 	portrait.texture = null
