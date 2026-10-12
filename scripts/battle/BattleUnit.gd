@@ -94,6 +94,8 @@ func take_damage(amount: int) -> void:
         has_moved_this_turn = true; unit_downed.emit()
 
 func heal(amount: int) -> void:
+    if is_downed or amount <= 0:
+        return
     var old = current_hp
     current_hp = min(max_hp, current_hp + amount)
     hp_changed.emit(old, current_hp)
@@ -101,13 +103,13 @@ func heal(amount: int) -> void:
 func revive(hp_pct: float = 0.25) -> void:
     var old = current_hp
     is_downed = false
-    current_hp = max(1, int(max_hp * hp_pct))
+    current_hp = clampi(int(max_hp * hp_pct), 1, max_hp)
     hp_changed.emit(old, current_hp)
     unit_revived.emit(current_hp)
 
 # ── GRIT ───────────────────────────────────────
 func spend_grit(amount: int) -> bool:
-    if current_grit < amount:
+    if amount < 0 or current_grit < amount:
         return false
     var old_grit = current_grit
     current_grit -= amount
@@ -116,7 +118,7 @@ func spend_grit(amount: int) -> bool:
 
 func restore_grit(amount: int) -> void:
     var old_grit = current_grit
-    current_grit = min(max_grit, current_grit + amount)
+    current_grit = clampi(current_grit + maxi(0, amount), 0, max_grit)
     grit_changed.emit(old_grit, current_grit)
 
 func get_grit_recovery_rate() -> int:
@@ -177,6 +179,8 @@ func can_move() -> bool:
 
 # ── Status Effect Methods ──────────────────────────────────
 func apply_status(effect: StatusEffect) -> void:
+    if effect == null or is_downed:
+        return
     # If already has this effect, refresh duration
     for existing in active_status_effects:
         if existing.effect_id == effect.effect_id:
@@ -188,7 +192,7 @@ func apply_status(effect: StatusEffect) -> void:
 
 func _tick_status_effects() -> void:
     var expired = []
-    for effect in active_status_effects:
+    for effect in active_status_effects.duplicate():
         effect.on_tick(self)
         if effect.duration <= 0:
             expired.append(effect)

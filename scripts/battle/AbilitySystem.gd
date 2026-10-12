@@ -178,11 +178,11 @@ static func _apply(
 			if damage > 0:
 				target.take_damage(damage)
 		"code_damage":
-			var code_damage := max(1, ability.base_power + int(user.edge * 0.3))
+			var code_damage: int = maxi(1, ability.base_power + int(user.edge * 0.3))
 			result["code_damage"] = code_damage
 			target.modify_code(-code_damage)
 		"heal":
-			var healing := max(0, ability.base_power + int(user.edge * 0.2))
+			var healing: int = maxi(0, ability.base_power + int(user.edge * 0.2))
 			result["healed"] = healing
 			target.heal(healing)
 		"grit_restore":

@@ -66,15 +66,20 @@ func unregister_unit(unit: BattleUnit) -> bool:
 		return false
 
 	var was_current := current_unit() == unit
+	var removed_index := turn_order.find(unit)
 	_registered_units.erase(unit)
 	turn_order.erase(unit)
+	if removed_index >= 0 and removed_index < current_index:
+		current_index -= 1
 
 	if turn_order.is_empty():
 		current_index = -1
 		battle_exhausted.emit()
 	elif was_current:
-		current_index = clampi(current_index, 0, turn_order.size() - 1)
-		_start_current_turn()
+		if current_index >= turn_order.size():
+			_start_new_round()
+		else:
+			_start_current_turn()
 	return true
 
 
