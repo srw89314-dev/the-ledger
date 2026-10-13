@@ -157,7 +157,7 @@ func load_game() -> bool:
 		last_message = "Save file is incompatible or damaged."
 		return false
 	var data = parser.data
-	if not data is Dictionary or int(data.get("version", 0)) != 1:
+	if not data is Dictionary or typeof(data.get("version")) not in [TYPE_INT, TYPE_FLOAT] or data.version != 1:
 		last_message = "Save file is incompatible or damaged."
 		return false
 	# Validate the entire snapshot before changing live state.
@@ -177,6 +177,58 @@ func load_game() -> bool:
 		if typeof(quantity) not in [TYPE_INT, TYPE_FLOAT] or float(quantity) < 0:
 			last_message = "Save file is damaged: invalid inventory quantities."
 			return false
+	for field in ["completed_missions", "unlocked_dossiers"]:
+		for value in data[field]:
+			if not value is String:
+				last_message = "Save file is damaged: invalid " + field + " entry."
+				return false
+	for field in ["cash", "heat", "mission_index"]:
+		if not _valid_count(data.get(field)):
+			last_message = "Save file is damaged: invalid " + field
+			return false
+	var volume = data.settings.get("master_volume")
+	if typeof(volume) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(volume)) or float(volume) < 0.0 or float(volume) > 1.0 or not data.settings.get("fullscreen") is bool:
+		last_message = "Save file is damaged: invalid settings."
+		return false
+	for id in ["knox", "vic", "dom"]:
+		if not data.equipment.get(id) is Array or not _valid_count(data.experience.get(id)):
+			last_message = "Save file is damaged: invalid crew state."
+			return false
+		var seen: Array = []
+		for item in data.equipment[id]:
+			if not item is String or item not in ["concealable_vest", "red_dot_optic", "breaching_rounds", "encrypted_radio"] or item in seen:
+				last_message = "Save file is damaged: invalid equipment."
+				return false
+			seen.append(item)
+	for item in data.inventory:
+		if not _valid_count(data.inventory[item]):
+			last_message = "Save file is damaged: invalid inventory quantity."
+			return false
+	for result in data.results:
+		if not result is Dictionary:
+			last_message = "Save file is damaged: invalid mission result."
+			return false
+		if result.has("evidence"):
+			if not result.evidence is Array:
+				last_message = "Save file is damaged: invalid evidence record."
+				return false
+			for evidence_id in result.evidence:
+				if not evidence_id is String:
+					last_message = "Save file is damaged: invalid evidence entry."
+					return false
+	for key in data.flags:
+		if key == "crew_trust":
+			if typeof(data.flags[key]) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(data.flags[key])):
+				last_message = "Save file is damaged: invalid crew trust."
+				return false
+		elif key in ["crew_promise", "final_choice", "story_record"]:
+			if not data.flags[key] is String:
+				last_message = "Save file is damaged: invalid narrative flag."
+				return false
+		elif key in ["routing_intel", "witness_rescued", "chapter_one_complete", "evidence_0", "evidence_1", "evidence_2"]:
+			if not data.flags[key] is bool:
+				last_message = "Save file is damaged: invalid objective flag."
+				return false
 	var saved_index: int = int(data.get("mission_index", -1))
 	var saved_phase: String = str(data.get("phase", ""))
 	if saved_index < 0 or saved_index > 2 or saved_phase not in ["opening", "briefing", "battle", "interlude", "finale"]:
@@ -206,3 +258,6 @@ func load_game() -> bool:
 	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(float(settings.get("master_volume", 0.7)), 0.001)))
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if bool(settings.get("fullscreen", false)) else DisplayServer.WINDOW_MODE_WINDOWED)
 	return true
+
+func _valid_count(value: Variant) -> bool:
+	return typeof(value) in [TYPE_INT, TYPE_FLOAT] and is_finite(float(value)) and float(value) >= 0.0 and float(value) == floor(float(value)) and float(value) <= 2147483647.0

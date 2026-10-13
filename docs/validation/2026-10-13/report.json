@@ -1,0 +1,231 @@
+{
+  "engine": "4.7.1.stable.official.a13da4feb",
+  "project": "repository root",
+  "checks": [
+    {
+      "command": [
+        "<godot-4.7.1>",
+        "--headless",
+        "--path",
+        "<project>",
+        "--editor",
+        "--import"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "engine_errors": false,
+      "completion_marker": true,
+      "passed": true,
+      "log": "import.log"
+    },
+    {
+      "command": [
+        "<godot-4.7.1>",
+        "--headless",
+        "--path",
+        "<project>",
+        "--script",
+        "res://tests/test_ability_system.gd"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "engine_errors": false,
+      "completion_marker": true,
+      "passed": true,
+      "log": "00-test_ability_system.log"
+    },
+    {
+      "command": [
+        "<godot-4.7.1>",
+        "--headless",
+        "--path",
+        "<project>",
+        "--script",
+        "res://tests/test_battle_grid.gd"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "engine_errors": false,
+      "completion_marker": true,
+      "passed": true,
+      "log": "01-test_battle_grid.log"
+    },
+    {
+      "command": [
+        "<godot-4.7.1>",
+        "--headless",
+        "--path",
+        "<project>",
+        "--script",
+        "res://tests/test_battle_scene.gd"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "engine_errors": false,
+      "completion_marker": true,
+      "passed": true,
+      "log": "02-test_battle_scene.log"
+    },
+    {
+      "command": [
+        "<godot-4.7.1>",
+        "--headless",
+        "--path",
+        "<project>",
+        "--script",
+        "res://tests/test_chapter_campaign.gd"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "engine_errors": false,
+      "completion_marker": true,
+      "passed": true,
+      "log": "03-test_chapter_campaign.log"
+    },
+    {
+      "command": [
+        "<godot-4.7.1>",
+        "--headless",
+        "--path",
+        "<project>",
+        "--script",
+        "res://tests/test_chapter_end_to_end.gd"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "engine_errors": false,
+      "completion_marker": true,
+      "passed": true,
+      "log": "04-test_chapter_end_to_end.log"
+    },
+    {
+      "command": [
+        "<godot-4.7.1>",
+        "--headless",
+        "--path",
+        "<project>",
+        "--script",
+        "res://tests/test_chapter_objective_route.gd"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "engine_errors": false,
+      "completion_marker": true,
+      "passed": true,
+      "log": "05-test_chapter_objective_route.log"
+    },
+    {
+      "command": [
+        "<godot-4.7.1>",
+        "--headless",
+        "--path",
+        "<project>",
+        "--script",
+        "res://tests/test_chapter_tactical.gd"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "engine_errors": false,
+      "completion_marker": true,
+      "passed": true,
+      "log": "06-test_chapter_tactical.log"
+    },
+    {
+      "command": [
+        "<godot-4.7.1>",
+        "--headless",
+        "--path",
+        "<project>",
+        "--script",
+        "res://tests/test_chapter_ui.gd"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "engine_errors": false,
+      "completion_marker": true,
+      "passed": true,
+      "log": "07-test_chapter_ui.log"
+    },
+    {
+      "command": [
+        "<godot-4.7.1>",
+        "--headless",
+        "--path",
+        "<project>",
+        "--script",
+        "res://tests/test_objective_occupancy.gd"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "engine_errors": false,
+      "completion_marker": true,
+      "passed": true,
+      "log": "08-test_objective_occupancy.log"
+    },
+    {
+      "command": [
+        "<godot-4.7.1>",
+        "--headless",
+        "--path",
+        "<project>",
+        "--script",
+        "res://tests/test_status_turns.gd"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "engine_errors": false,
+      "completion_marker": true,
+      "passed": true,
+      "log": "09-test_status_turns.log"
+    },
+    {
+      "command": [
+        "<godot-4.7.1>",
+        "--headless",
+        "--path",
+        "<project>",
+        "--script",
+        "res://tests/test_turn_manager.gd"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "engine_errors": false,
+      "completion_marker": true,
+      "passed": true,
+      "log": "10-test_turn_manager.log"
+    },
+    {
+      "command": [
+        "<godot-4.7.1>",
+        "--headless",
+        "--path",
+        "<project>",
+        "--script",
+        "res://tests/test_turn_unregister.gd"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "engine_errors": false,
+      "completion_marker": true,
+      "passed": true,
+      "log": "11-test_turn_unregister.log"
+    },
+    {
+      "command": [
+        "<godot-4.7.1>",
+        "--headless",
+        "--path",
+        "<project>",
+        "--script",
+        "res://tests/test_unit_boundaries.gd"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "engine_errors": false,
+      "completion_marker": true,
+      "passed": true,
+      "log": "12-test_unit_boundaries.log"
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,7 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+TACTICAL map=0 result=success turns=23 rounds=8 moves=22 attacks=8 enemy_turns=6 evidence=["EVIDENCE_A"]
+TACTICAL map=1 result=success turns=43 rounds=15 moves=35 attacks=15 enemy_turns=11 evidence=["ROUTING_LIST", "LEDGER_COPY"]
+TACTICAL map=2 result=success turns=35 rounds=26 moves=34 attacks=17 enemy_turns=31 evidence=["WITNESS", "BOARD_MINUTES", "TRANSFER_KEY"]
+Chapter tactical legal-command paths passed: ["first_contact", "evidence_trail", "breaking_point"]. Moves=91 attacks=40 interactions=6 enemy turns=48; defeat/retry passed.
+Chapter tactical tests passed.

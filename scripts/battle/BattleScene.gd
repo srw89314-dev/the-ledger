@@ -767,6 +767,10 @@ func continue_campaign() -> void:
 	get_tree().change_scene_to_file("res://scenes/main/Main.tscn")
 
 func return_to_menu() -> void:
+	var campaign := get_node_or_null("/root/ChapterCampaign")
+	if campaign != null:
+		campaign.phase = "briefing"
+		campaign.save_game()
 	get_tree().change_scene_to_file("res://scenes/main/Main.tscn")
 
 func _draw() -> void:

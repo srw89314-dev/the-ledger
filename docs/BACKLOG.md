@@ -1,3 +1,5 @@
+> **Current Chapter One sprint (October 13, 2026):** A connected three-mission development build is implemented and validated in Godot 4.7.1. See [Current Chapter One sprint](CHAPTER_ONE_STATUS.md) for actual status, test evidence and remaining acceptance work. The older demo milestones below predate this integration.
+
 # The Ledger — Development Backlog
 
 Last reconciled: September 20, 2026

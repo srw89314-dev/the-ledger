@@ -143,6 +143,22 @@ func _run() -> void:
 	economy.cash = 0
 	_expect(campaign.load_game(), "Continue resumes the completed chapter.")
 	_expect(_snapshot() == before, "Completed chapter state survives a full save/load cycle.")
+	# Structurally valid JSON must also be rejected atomically when field values
+	# would fail typed assignment or conversion after loading.
+	var valid_save: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(campaign.save_path))
+	for field in ["completed_missions", "unlocked_dossiers", "settings", "inventory", "equipment", "experience"]:
+		var damaged: Dictionary = valid_save.duplicate(true)
+		damaged.cash = 777
+		match field:
+			"completed_missions", "unlocked_dossiers": damaged[field] = [10]
+			"settings": damaged.settings.master_volume = "not-a-volume"
+			"inventory": damaged.inventory.trauma_kit = -2
+			"equipment": damaged.equipment.knox = [123]
+			"experience": damaged.experience.knox = "not-experience"
+		var corrupt_file := FileAccess.open(campaign.save_path, FileAccess.WRITE)
+		corrupt_file.store_string(JSON.stringify(damaged))
+		corrupt_file.close()
+		_expect(not campaign.load_game() and _snapshot() == before, "Invalid " + field + " values reject the save without mutating live state.")
 	# Invalid or missing checkpoints must fail without corrupting live progression.
 	var save_file := FileAccess.open(campaign.save_path, FileAccess.WRITE)
 	save_file.store_string("{broken-json")

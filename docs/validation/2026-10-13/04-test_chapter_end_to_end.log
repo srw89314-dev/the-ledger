@@ -1,0 +1,9 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+E2E mission=0 result=success rounds=8 evidence=["EVIDENCE_A"]
+E2E mission=1 result=success rounds=15 evidence=["ROUTING_LIST", "LEDGER_COPY"]
+E2E mission=2 result=success rounds=25 evidence=["WITNESS", "BOARD_MINUTES", "TRANSFER_KEY"]
+Chapter end-to-end passed: UI New Game -> opening choice -> 3 legal battles -> 2 interludes -> Reyes/witness finale -> save -> menu -> Continue. Moves=90 attacks=39 interactions=6 actual enemy turns=47; cash=6250 XP=450 per crew.
+Chapter end-to-end tests passed.
+WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

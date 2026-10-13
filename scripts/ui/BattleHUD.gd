@@ -41,7 +41,7 @@ func _ready() -> void:
 	continue_button.pressed.connect(_on_continue_pressed)
 	$ResultPanel/Margin/VBox.add_child(continue_button)
 	menu_button = Button.new()
-	menu_button.text = "Return to Main Menu"
+	menu_button.text = "Return to Safehouse"
 	menu_button.pressed.connect(_on_menu_pressed)
 	$ResultPanel/Margin/VBox.add_child(menu_button)
 	var theme := Theme.new()
