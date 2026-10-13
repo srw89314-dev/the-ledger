@@ -76,6 +76,8 @@ func unregister_unit(unit: BattleUnit) -> bool:
 		current_index = -1
 		battle_exhausted.emit()
 	elif was_current:
+		while current_index < turn_order.size() and not _is_turn_eligible(turn_order[current_index]):
+			current_index += 1
 		if current_index >= turn_order.size():
 			_start_new_round()
 		else:
@@ -120,6 +122,9 @@ func _start_current_turn() -> void:
 		battle_exhausted.emit()
 		return
 	unit.start_turn()
+	if not _is_turn_eligible(unit):
+		advance_turn()
+		return
 	turn_started.emit(unit)
 
 

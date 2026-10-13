@@ -12,7 +12,7 @@ extends CanvasLayer
 @onready var interact_button: Button = $Panel/Margin/VBox/Commands/Interact
 @onready var wait_button: Button = $Panel/Margin/VBox/Commands/Wait
 
-@onready var skill_row: HBoxContainer = $Panel/Margin/VBox/SkillRow
+@onready var skill_row: VBoxContainer = $Panel/Margin/VBox/SkillRow
 @onready var skill_button: Button = $Panel/Margin/VBox/SkillRow/Skill1
 @onready var skill_info: Label = $Panel/Margin/VBox/SkillRow/SkillInfo
 @onready var skill_back_button: Button = $Panel/Margin/VBox/SkillRow/Back
@@ -23,6 +23,8 @@ extends CanvasLayer
 @onready var retry_button: Button = $ResultPanel/Margin/VBox/Retry
 
 var battle
+var continue_button: Button
+var menu_button: Button
 
 func _ready() -> void:
 	move_button.pressed.connect(_on_move_pressed)
@@ -34,6 +36,24 @@ func _ready() -> void:
 	skill_button.pressed.connect(_on_skill_pressed)
 	skill_back_button.pressed.connect(_on_skill_back_pressed)
 	retry_button.pressed.connect(_on_retry_pressed)
+	continue_button = Button.new()
+	continue_button.text = "Continue to Safehouse"
+	continue_button.pressed.connect(_on_continue_pressed)
+	$ResultPanel/Margin/VBox.add_child(continue_button)
+	menu_button = Button.new()
+	menu_button.text = "Return to Main Menu"
+	menu_button.pressed.connect(_on_menu_pressed)
+	$ResultPanel/Margin/VBox.add_child(menu_button)
+	var theme := Theme.new()
+	theme.default_font_size = 16
+	var panel := StyleBoxFlat.new()
+	panel.bg_color = Color("17212b")
+	panel.border_color = Color("9b8253")
+	panel.set_border_width_all(1)
+	panel.set_corner_radius_all(6)
+	theme.set_stylebox("panel", "PanelContainer", panel)
+	$Panel.theme = theme
+	$ResultPanel.theme = theme
 
 func bind(scene) -> void:
 	battle = scene
@@ -68,12 +88,7 @@ func _process(_delta: float) -> void:
 		selected_text
 	]
 
-	var evidence_secured: bool = battle.secured_evidence.has("EVIDENCE_A")
-	var evidence: String = "SECURED" if evidence_secured else "NOT SECURED"
-	objective_label.text = "OBJECTIVE: Secure evidence [%s] and return to green extraction.\n%s" % [
-		evidence,
-		battle.last_message
-	]
+	objective_label.text = battle.objective_text() + "\n" + battle.last_message
 
 	var player_turn: bool = current != null and current.faction == "crew" and not battle.battle_finished
 	var can_move: bool = player_turn and selected != null and selected.can_move() and not selected.has_moved_this_turn
@@ -82,7 +97,7 @@ func _process(_delta: float) -> void:
 	move_button.disabled = not can_move
 	attack_button.disabled = not can_act
 	skills_button.disabled = not can_act
-	item_button.disabled = not player_turn or selected == null
+	item_button.disabled = not can_act or battle.medical_kits <= 0
 	interact_button.disabled = (
 		not can_act
 		or not battle.grid.has_evidence(selected.grid_position)
@@ -107,13 +122,14 @@ func _process(_delta: float) -> void:
 	result_panel.visible = battle.battle_finished
 	if battle.battle_finished:
 		var success: bool = battle.mission_result == "success"
+		continue_button.visible = success
 		result_title.text = "MISSION COMPLETE" if success else "MISSION FAILED"
 		result_message.text = (
-			"Evidence secured. Crew extracted. Calloway takes the hit."
+			"Required evidence secured. Review the operation and its consequences at the safehouse."
 			if success
 			else "The crew can no longer complete the objective."
 		)
-		help_label.text = "Mission over — retry with the button below or press R.  Ledger [L]"
+		help_label.text = "Review results, continue, or retry this mission. Ledger [L]"
 	elif battle.action_mode == "move":
 		help_label.text = "MOVE: Click a highlighted tile. Esc cancels."
 	elif battle.action_mode == "target":
@@ -159,3 +175,11 @@ func _on_skill_back_pressed() -> void:
 func _on_retry_pressed() -> void:
 	if battle != null:
 		battle.retry_battle()
+
+func _on_continue_pressed() -> void:
+	if battle != null:
+		battle.continue_campaign()
+
+func _on_menu_pressed() -> void:
+	if battle != null:
+		battle.return_to_menu()

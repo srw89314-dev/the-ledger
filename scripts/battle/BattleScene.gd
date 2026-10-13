@@ -21,6 +21,13 @@ var highlighted_tiles: Array = []
 var range_preview_tiles: Array = []
 var secured_evidence: Array[String] = []
 
+var mission_data: Dictionary = {}
+var mission_index := 0
+var campaign_submitted := false
+var medical_kits := 2
+var starting_medical_kits := 2
+var reinforcement_spawned := false
+var enemy_delay := 1.0
 var battle_finished := false
 var mission_result := ""
 var active_enemy: BattleUnit = null
@@ -38,13 +45,20 @@ var vic_skill: Ability
 var dom_skill: Ability
 
 func _ready() -> void:
-	grid.configure(GRID_WIDTH, GRID_HEIGHT)
+	process_mode = Node.PROCESS_MODE_PAUSABLE
+	_load_mission()
+	var campaign := get_node_or_null("/root/ChapterCampaign")
+	if campaign != null and campaign.phase == "battle":
+		medical_kits = int(get_node("/root/GameData").inventory.get("trauma_kit", 0))
+	starting_medical_kits = medical_kits
+	grid.configure(int(mission_data.get("width", GRID_WIDTH)), int(mission_data.get("height", GRID_HEIGHT)))
 	_configure_graybox_map()
 	_create_combat_abilities()
 	_spawn_demo_units()
 	turn_manager.turn_started.connect(_on_turn_started)
 	turn_manager.round_started.connect(_on_round_started)
 	turn_manager.initialize(units)
+	last_message = "M: move • A: attack • S: skill • F: interact • E: wait. Gold tiles hold objectives; green tiles are extraction."
 	queue_redraw()
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -203,18 +217,26 @@ func _begin_target_mode(ability: Ability, command_name: String) -> void:
 	queue_redraw()
 
 func show_item_message() -> void:
-	if selected_unit == null:
+	if not _is_current_crew(selected_unit) or not selected_unit.can_act():
 		return
 	action_mode = "command"
 	command_menu = "main"
 	selected_ability = null
 	highlighted_tiles.clear()
 	range_preview_tiles.clear()
-	last_message = "No items are equipped yet. Item inventory is the next system layer."
+	if medical_kits <= 0:
+		last_message = "No field trauma kits remain."
+	elif selected_unit.current_hp >= selected_unit.max_hp:
+		last_message = "Full health. No kit consumed."
+	else:
+		selected_unit.heal(55)
+		selected_unit.has_acted_this_turn = true
+		medical_kits -= 1
+		last_message = "%s used a trauma kit (+55 HP). %d kits remain." % [selected_unit.display_name, medical_kits]
 	queue_redraw()
 
 func try_move_selected(destination: Vector2i) -> Dictionary:
-	if selected_unit == null or action_mode != "move":
+	if not _is_current_crew(selected_unit) or action_mode != "move":
 		return {"success": false, "reason": "move_not_active"}
 	if selected_unit.has_moved_this_turn:
 		return {"success": false, "reason": "move_already_used"}
@@ -235,7 +257,7 @@ func try_move_selected(destination: Vector2i) -> Dictionary:
 	return result
 
 func try_execute_selected_ability(target: BattleUnit) -> Dictionary:
-	if selected_unit == null or selected_ability == null or action_mode != "target":
+	if not _is_current_crew(selected_unit) or selected_ability == null or action_mode != "target":
 		return {"success": false, "failure_reason": "ability_not_selected"}
 	if target == null:
 		return {"success": false, "failure_reason": "invalid_target"}
@@ -284,7 +306,7 @@ func try_execute_selected_ability(target: BattleUnit) -> Dictionary:
 	return result
 
 func try_collect_evidence(unit: BattleUnit) -> String:
-	if unit == null or unit.faction != "crew":
+	if not _is_current_crew(unit):
 		return ""
 	if not unit.can_act():
 		last_message = "This unit has already used its action."
@@ -298,7 +320,7 @@ func try_collect_evidence(unit: BattleUnit) -> String:
 	if evidence_id != "" and not secured_evidence.has(evidence_id):
 		secured_evidence.append(evidence_id)
 		unit.has_acted_this_turn = true
-		last_message = "%s secured the evidence. Return to extraction." % unit.display_name
+		last_message = "%s rescued the dispatcher. Escort arranged through Reyes." % unit.display_name if evidence_id == "WITNESS" else "%s secured %s. Required objectives: %s" % [unit.display_name, evidence_id, "complete" if required_evidence_secured() else "still pending"]
 
 	action_mode = "command"
 	command_menu = "main"
@@ -313,7 +335,7 @@ func retry_battle() -> void:
 	get_tree().reload_current_scene()
 
 func end_current_turn() -> void:
-	if battle_finished:
+	if battle_finished or not _is_current_crew(turn_manager.current_unit()):
 		return
 	var ending: BattleUnit = turn_manager.current_unit()
 	if ending != null:
@@ -332,7 +354,16 @@ func _on_turn_started(unit: BattleUnit) -> void:
 		call_deferred("_run_enemy_turn", unit)
 	queue_redraw()
 
-func _on_round_started(_round_number: int) -> void:
+func _on_round_started(round_number: int) -> void:
+	var pressure: int = int(mission_data.get("pressure_round", 0))
+	if pressure > 0 and round_number >= pressure and not reinforcement_spawned and not battle_finished:
+		for entry in [Vector2i(11, 9), Vector2i(11, 8), Vector2i(10, 9)]:
+			if grid.is_valid_destination(entry):
+				_spawn_unit("reinforcement", "CSD Response", "csd", entry, 19)
+				turn_manager.register_unit(units.back())
+				reinforcement_spawned = true
+				last_message = "CSD response team has arrived. Secure the objective and extract!"
+				break
 	queue_redraw()
 
 func _run_enemy_turn(enemy: BattleUnit) -> void:
@@ -341,9 +372,11 @@ func _run_enemy_turn(enemy: BattleUnit) -> void:
 
 	active_enemy = enemy
 	queue_redraw()
-	await get_tree().create_timer(1.35).timeout
+	await get_tree().create_timer(enemy_delay, false).timeout
 
-	if enemy == null or enemy.is_downed or enemy.is_surrendered:
+	if battle_finished or not is_instance_valid(enemy):
+		return
+	if enemy.is_downed or enemy.is_surrendered:
 		active_enemy = null
 		queue_redraw()
 		turn_manager.advance_turn()
@@ -367,7 +400,7 @@ func _run_enemy_turn(enemy: BattleUnit) -> void:
 	else:
 		_move_enemy_toward(enemy, target)
 		queue_redraw()
-		await get_tree().create_timer(0.25).timeout
+		await get_tree().create_timer(minf(0.25, enemy_delay), false).timeout
 		if _can_use_ability(enemy, target, enemy_attack):
 			var followup: Dictionary = AbilitySystem.execute(enemy, enemy_attack, target, grid, units)
 			_sync_unit_positions()
@@ -375,25 +408,33 @@ func _run_enemy_turn(enemy: BattleUnit) -> void:
 			last_message = ("%s missed %s." % [enemy.display_name, target.display_name]) if followup_damage == 0 else ("%s attacked %s for %d damage." % [enemy.display_name, target.display_name, followup_damage])
 
 	_evaluate_mission()
-	await get_tree().create_timer(0.30).timeout
+	await get_tree().create_timer(minf(0.30, enemy_delay), false).timeout
 	active_enemy = null
 	queue_redraw()
 	if not battle_finished:
 		turn_manager.advance_turn()
 
 func _move_enemy_toward(enemy: BattleUnit, target: BattleUnit) -> void:
+	var attack: Ability = get_normal_attack(enemy)
 	var best_pos: Vector2i = enemy.grid_position
-	var best_distance: int = grid.grid_distance(enemy.grid_position, target.grid_position)
+	var best_score: float = _enemy_position_score(best_pos, target, attack)
 	for pos in grid.movement_range(enemy):
 		if pos == enemy.grid_position:
 			continue
-		var distance: int = grid.grid_distance(pos, target.grid_position)
-		if distance < best_distance:
-			best_distance = distance
+		var score: float = _enemy_position_score(pos, target, attack)
+		if score > best_score:
+			best_score = score
 			best_pos = pos
 	if best_pos != enemy.grid_position:
 		grid.move_unit(enemy, best_pos)
 		enemy.position = grid_to_screen(enemy.grid_position)
+
+func _enemy_position_score(pos: Vector2i, target: BattleUnit, attack: Ability) -> float:
+	var distance: int = grid.grid_distance(pos, target.grid_position)
+	var legal_range := distance >= attack.range_min and distance <= attack.range_max
+	var clear_shot := grid.has_line_of_sight(pos, target.grid_position)
+	var proximity_score: float = -float(abs(distance - attack.range_max))
+	return proximity_score + (20.0 if legal_range and clear_shot else 0.0) + grid.get_cover_value(pos) * 4.0
 
 func _can_use_ability(attacker: BattleUnit, target: BattleUnit, ability: Ability) -> bool:
 	if attacker == null or target == null or ability == null:
@@ -445,12 +486,26 @@ func _nearest_crew(enemy: BattleUnit) -> BattleUnit:
 	return best
 
 func _spawn_demo_units() -> void:
-	_spawn_unit("knox", "Knox", "crew", Vector2i(1, 8), 32)
-	_spawn_unit("vic", "Vic", "crew", Vector2i(2, 7), 28)
-	_spawn_unit("dom", "Dom", "crew", Vector2i(1, 6), 24)
-	_spawn_unit("csd_1", "CSD-1", "csd", Vector2i(7, 5), 22)
-	_spawn_unit("csd_2", "CSD-2", "csd", Vector2i(9, 3), 20)
-	_spawn_unit("csd_3", "CSD-3", "csd", Vector2i(10, 6), 18)
+	var crew_positions: Array = mission_data.get("crew", [[1, 8], [2, 7], [1, 6]])
+	_spawn_unit("knox", "Knox", "crew", _data_position(crew_positions[0]), 32)
+	_spawn_unit("vic", "Vic", "crew", _data_position(crew_positions[1]), 28)
+	_spawn_unit("dom", "Dom", "crew", _data_position(crew_positions[2]), 24)
+	for enemy in mission_data.get("enemies", []):
+		_spawn_unit(str(enemy["id"]), str(enemy["name"]), "csd", _data_position(enemy["pos"]), int(enemy.get("speed", 20)))
+		var unit: BattleUnit = units.back()
+		unit.unit_type = str(enemy.get("role", "standard"))
+		unit.base_hp = int(enemy.get("hp", 55))
+		if unit.unit_type == "leader":
+			unit.base_def = 28
+			unit.base_atk = 28
+		elif unit.unit_type == "marksman":
+			unit.base_aim = 90
+			unit.base_mov = 3
+		unit.initialize_stats()
+		if unit.unit_type == "leader":
+			unit.modulate = Color(1.0, 0.72, 0.52)
+		elif unit.unit_type == "marksman":
+			unit.modulate = Color(0.66, 0.86, 1.0)
 
 func _spawn_unit(id: String, name_text: String, faction_name: String, pos: Vector2i, speed: int) -> void:
 	var unit: BattleUnit = UNIT_SCENE.instantiate() as BattleUnit
@@ -477,10 +532,19 @@ func _spawn_unit(id: String, name_text: String, faction_name: String, pos: Vecto
 		unit.base_spd = 20
 		unit.base_mov = 3
 
+	var campaign := get_node_or_null("/root/ChapterCampaign")
+	if faction_name == "crew" and campaign != null:
+		var bonus: Dictionary = campaign.equipment_bonus(id)
+		unit.base_def += int(bonus.get("defense", 0))
+		unit.base_aim += int(bonus.get("aim", 0))
+		unit.base_spd += int(bonus.get("speed", 0))
+		unit.base_atk += int(bonus.get("power", 0))
+		unit.base_grit += int(bonus.get("grit", 0))
 	if unit is BattleUnitView:
 		(unit as BattleUnitView).sprite_texture = _sprite_for_unit(id, faction_name)
 	units_root.add_child(unit)
 	unit.initialize_stats()
+	unit.unit_downed.connect(_release_fallen_unit.bind(unit))
 	var placement: Dictionary = grid.place_unit(unit, pos)
 	if not bool(placement.get("success", false)):
 		push_error("Could not place %s at %s" % [name_text, pos])
@@ -488,6 +552,12 @@ func _spawn_unit(id: String, name_text: String, faction_name: String, pos: Vecto
 		return
 	unit.position = grid_to_screen(pos)
 	units.append(unit)
+
+func _release_fallen_unit(unit: BattleUnit) -> void:
+	if grid.valid(unit.grid_position):
+		unit.position = grid_to_screen(unit.grid_position)
+		grid.remove_unit(unit)
+	queue_redraw()
 
 func _sprite_for_unit(id: String, faction_name: String) -> Texture2D:
 	if id == "knox":
@@ -548,6 +618,8 @@ func _make_damage_ability(
 func get_normal_attack(unit: BattleUnit) -> Ability:
 	if unit == null:
 		return basic_attack
+	if unit.unit_type in ["marksman", "leader"]:
+		return vic_normal_attack
 	if unit.unit_id == "vic":
 		return vic_normal_attack
 	if unit.unit_id == "dom":
@@ -584,6 +656,9 @@ func _sync_unit_positions() -> void:
 	for candidate in units:
 		if candidate is BattleUnit and grid.valid(candidate.grid_position):
 			candidate.position = grid_to_screen(candidate.grid_position)
+			# Fallen units remain visible but cannot permanently seal an objective.
+			if candidate.is_downed or candidate.is_surrendered:
+				grid.remove_unit(candidate)
 
 func _unit_near(point: Vector2) -> BattleUnit:
 	var nearest: BattleUnit = null
@@ -612,7 +687,7 @@ func _evaluate_mission() -> String:
 		clear_selection()
 		return mission_result
 
-	if secured_evidence.has("EVIDENCE_A"):
+	if required_evidence_secured():
 		for candidate in eligible_crew:
 			if grid.is_extraction(candidate.grid_position):
 				battle_finished = true
@@ -624,20 +699,75 @@ func _evaluate_mission() -> String:
 	mission_result = "ongoing"
 	return mission_result
 
+func _load_mission() -> void:
+	var campaign := get_node_or_null("/root/ChapterCampaign")
+	if campaign != null:
+		mission_index = clampi(int(campaign.mission_index), 0, 2)
+	var content: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/missions/chapter_one.json"))
+	if content is Dictionary and content.get("missions", []).size() > mission_index:
+		mission_data = content["missions"][mission_index]
+	else:
+		push_error("Chapter mission data could not load.")
+
+func _data_position(value: Array) -> Vector2i:
+	return Vector2i(int(value[0]), int(value[1]))
+
 func _configure_graybox_map() -> void:
-	for pos in [Vector2i(5, 3), Vector2i(5, 4), Vector2i(5, 5), Vector2i(8, 7)]:
-		grid.set_tile_type(pos, BattleGrid.TileType.BLOCKED)
-	for pos in [Vector2i(3, 5), Vector2i(4, 5), Vector2i(6, 6), Vector2i(7, 6)]:
-		grid.set_tile_type(pos, BattleGrid.TileType.DIFFICULT)
-	for pos in [Vector2i(4, 3), Vector2i(6, 3), Vector2i(7, 5), Vector2i(9, 5)]:
-		grid.set_tile_type(pos, BattleGrid.TileType.COVER_HALF)
-		grid.set_cover_directions(pos, BattleGrid.CARDINAL_DIRECTIONS)
-	for pos in [Vector2i(7, 2), Vector2i(8, 2), Vector2i(8, 5)]:
-		grid.set_tile_type(pos, BattleGrid.TileType.COVER_FULL)
-		grid.set_cover_directions(pos, BattleGrid.CARDINAL_DIRECTIONS)
-	grid.set_evidence(Vector2i(9, 1), "EVIDENCE_A")
-	for pos in [Vector2i(0, 8), Vector2i(0, 9), Vector2i(1, 9)]:
-		grid.set_extraction(pos)
+	for key in ["blocked", "difficult", "half_cover", "full_cover"]:
+		var tile_type: int = {"blocked": BattleGrid.TileType.BLOCKED, "difficult": BattleGrid.TileType.DIFFICULT, "half_cover": BattleGrid.TileType.COVER_HALF, "full_cover": BattleGrid.TileType.COVER_FULL}[key]
+		for coordinates in mission_data.get(key, []):
+			var pos := _data_position(coordinates)
+			grid.set_tile_type(pos, tile_type)
+			if key in ["half_cover", "full_cover"]:
+				grid.set_cover_directions(pos, BattleGrid.CARDINAL_DIRECTIONS)
+	for entry in mission_data.get("evidence", []):
+		grid.set_evidence(_data_position(entry["pos"]), str(entry["id"]))
+	for coordinates in mission_data.get("extraction", []):
+		grid.set_extraction(_data_position(coordinates))
+	if mission_index != 0:
+		$EnvironmentProps.hide()
+
+func _is_current_crew(unit: BattleUnit) -> bool:
+	return not battle_finished and unit != null and unit.faction == "crew" and turn_manager.current_unit() == unit and not unit.is_downed and not unit.is_surrendered
+
+func required_evidence_secured() -> bool:
+	for evidence_id in mission_data.get("required", ["EVIDENCE_A"]):
+		if str(evidence_id) not in secured_evidence:
+			return false
+	return true
+
+func objective_text() -> String:
+	var lines: Array[String] = [str(mission_data.get("title", "Chapter One"))]
+	for entry in mission_data.get("evidence", []):
+		var marker := "SECURED" if str(entry["id"]) in secured_evidence else "pending"
+		lines.append("%s [%s]" % [str(entry["label"]), marker])
+	lines.append("Return any surviving crew member to green extraction. Trauma kits: %d" % medical_kits)
+	return "\n".join(lines)
+
+func results_summary() -> Dictionary:
+	var downed := 0
+	var enemies := 0
+	for unit in units:
+		if unit.faction == "crew" and unit.is_downed:
+			downed += 1
+		elif unit.faction != "crew" and (unit.is_downed or unit.is_surrendered):
+			enemies += 1
+	return {"success": mission_result == "success", "mission_id": str(mission_data.get("id", "")), "evidence": secured_evidence.duplicate(), "witness": "WITNESS" in secured_evidence, "witness_rescued": "WITNESS" in secured_evidence, "rounds": turn_manager.round_number, "crew_downed": downed, "enemies_downed": enemies}
+
+func continue_campaign() -> void:
+	if not battle_finished or mission_result != "success" or campaign_submitted:
+		return
+	campaign_submitted = true
+	var campaign := get_node_or_null("/root/ChapterCampaign")
+	if campaign != null:
+		var kits_used: int = starting_medical_kits - medical_kits
+		if kits_used > 0:
+			get_node("/root/GameData").remove_item("trauma_kit", kits_used)
+		campaign.complete_mission(results_summary())
+	get_tree().change_scene_to_file("res://scenes/main/Main.tscn")
+
+func return_to_menu() -> void:
+	get_tree().change_scene_to_file("res://scenes/main/Main.tscn")
 
 func _draw() -> void:
 	for x in range(grid.width):
@@ -681,6 +811,10 @@ func _draw() -> void:
 				1.0
 			)
 
+			if mission_index > 0 and int(tile.get("type", BattleGrid.TileType.OPEN)) in [BattleGrid.TileType.BLOCKED, BattleGrid.TileType.COVER_HALF, BattleGrid.TileType.COVER_FULL]:
+				var prop_height: float = 23.0 if int(tile.get("type")) != BattleGrid.TileType.COVER_HALF else 9.0
+				draw_colored_polygon(PackedVector2Array([center + Vector2(-20, -6), center + Vector2(0, 4), center + Vector2(20, -6), center + Vector2(20, -prop_height), center + Vector2(0, -prop_height - 10), center + Vector2(-20, -prop_height)]), Color(0.24, 0.28, 0.31))
+				draw_line(center + Vector2(-20, -prop_height), center + Vector2(0, -prop_height + 10), Color(0.45, 0.50, 0.53), 1.0)
 			if bool(tile.get("extraction", false)):
 				draw_circle(center, 4.0, Color(0.35, 0.95, 0.55, 1.0))
 			elif str(tile.get("evidence_id", "")) != "":

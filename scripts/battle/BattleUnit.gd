@@ -85,6 +85,8 @@ func initialize_stats() -> void:
 
 # ── HP ─────────────────────────────────────────
 func take_damage(amount: int) -> void:
+    if amount <= 0 or is_downed:
+        return
     _remove_status_if_present("sleep")  # Sleep breaks immediately on damage
     var old = current_hp
     current_hp = max(0, current_hp - max(1, amount))

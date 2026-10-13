@@ -1,6 +1,7 @@
 extends SceneTree
 
 var failures: Array[String] = []
+var fixtures: Array[Node] = []
 
 
 func _init() -> void:
@@ -12,6 +13,10 @@ func _run() -> void:
 	_test_down_units_are_skipped()
 	_test_round_advance()
 	_test_empty_battle()
+
+	for fixture in fixtures:
+		fixture.free()
+	fixtures.clear()
 
 	if failures.is_empty():
 		print("TurnManager tests passed.")
@@ -25,6 +30,7 @@ func _run() -> void:
 
 func _unit(id: String, speed: int) -> BattleUnit:
 	var unit := BattleUnit.new()
+	fixtures.append(unit)
 	unit.unit_id = id
 	unit.base_spd = speed
 	unit.initialize_stats()
@@ -54,6 +60,7 @@ func _test_down_units_are_skipped() -> void:
 
 func _test_round_advance() -> void:
 	var manager := TurnManager.new()
+	fixtures.append(manager)
 	var first := _unit("first", 30)
 	var second := _unit("second", 20)
 	manager.initialize([second, first])
@@ -67,6 +74,7 @@ func _test_round_advance() -> void:
 
 func _test_empty_battle() -> void:
 	var manager := TurnManager.new()
+	fixtures.append(manager)
 	manager.initialize([])
 	_expect(manager.current_unit() == null, "Empty battle should have no current unit.")
 	_expect(manager.current_index == -1, "Empty battle should use an invalid current index.")

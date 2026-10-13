@@ -147,7 +147,17 @@ func _show_entry(entry: Dictionary) -> void:
 	var notes: Array = []
 	var raw_notes: Variant = entry.get("notes", [])
 	if raw_notes is Array:
-		notes = raw_notes
+		notes = raw_notes.duplicate()
+	var campaign := get_node_or_null("/root/ChapterCampaign")
+	if campaign != null:
+		var id: String = str(entry.get("id", ""))
+		if id in ["knox", "vic", "dom"]:
+			notes.append("Chapter expertise: %d XP. Crew trust: %d." % [int(campaign.experience.get(id, 0)), int(campaign.flags.get("crew_trust", 0))])
+		if id in ["calloway", "vane", "reyes"]:
+			for result in campaign.results:
+				notes.append("%s: recovered %s; %d crew downed, %d rounds." % [str(result.get("mission_id", "operation")), str(result.get("evidence", [])), int(result.get("crew_downed", 0)), int(result.get("rounds", 0))])
+			if campaign.flags.get("chapter_one_complete", false):
+				notes.append("Ending route: %s. Witness rescued: %s." % [str(campaign.flags.get("final_choice", "publish")), str(campaign.flags.get("witness_rescued", false))])
 	var note_text := "[b]KNOWN INTELLIGENCE[/b]\n"
 	if notes.is_empty():
 		note_text += "No additional intelligence recorded."
