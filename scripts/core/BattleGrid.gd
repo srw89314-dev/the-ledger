@@ -347,7 +347,7 @@ func has_line_of_sight(from_pos: Vector2i, to_pos: Vector2i) -> bool:
 
 	var dx: int = to_pos.x - from_pos.x
 	var dy: int = to_pos.y - from_pos.y
-	var steps: int = maxi(abs(dx), abs(dy))
+	var steps: int = maxi(absi(dx), absi(dy))
 	if steps == 0:
 		return true
 
