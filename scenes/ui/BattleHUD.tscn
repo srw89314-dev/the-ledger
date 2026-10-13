@@ -1,0 +1,106 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/BattleHUD.gd" id="1"]
+
+[node name="BattleHUD" type="CanvasLayer"]
+script = ExtResource("1")
+
+[node name="Panel" type="PanelContainer" parent="."]
+mouse_filter = 2
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 396.0
+offset_bottom = 740.0
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin"]
+mouse_filter = 2
+
+[node name="Status" type="Label" parent="Panel/Margin/VBox"]
+mouse_filter = 2
+text = "Battle status"
+autowrap_mode = 2
+
+[node name="Objective" type="Label" parent="Panel/Margin/VBox"]
+mouse_filter = 2
+text = "Objective"
+autowrap_mode = 2
+
+[node name="Commands" type="GridContainer" parent="Panel/Margin/VBox"]
+mouse_filter = 2
+columns = 2
+theme_override_constants/separation = 6
+
+[node name="Move" type="Button" parent="Panel/Margin/VBox/Commands"]
+text = "Move (M)"
+
+[node name="Attack" type="Button" parent="Panel/Margin/VBox/Commands"]
+text = "Attack (A)"
+
+[node name="Skills" type="Button" parent="Panel/Margin/VBox/Commands"]
+text = "Skills (S)"
+
+[node name="Item" type="Button" parent="Panel/Margin/VBox/Commands"]
+text = "Item (I)"
+
+[node name="Interact" type="Button" parent="Panel/Margin/VBox/Commands"]
+text = "Interact (F)"
+
+[node name="Wait" type="Button" parent="Panel/Margin/VBox/Commands"]
+text = "Wait (E)"
+
+[node name="SkillRow" type="VBoxContainer" parent="Panel/Margin/VBox"]
+visible = false
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Skill1" type="Button" parent="Panel/Margin/VBox/SkillRow"]
+text = "Skill"
+
+[node name="SkillInfo" type="Label" parent="Panel/Margin/VBox/SkillRow"]
+mouse_filter = 2
+text = "Skill information"
+
+[node name="Back" type="Button" parent="Panel/Margin/VBox/SkillRow"]
+text = "Back"
+
+[node name="Help" type="Label" parent="Panel/Margin/VBox"]
+mouse_filter = 2
+text = "Choose a command."
+autowrap_mode = 2
+
+[node name="ResultPanel" type="PanelContainer" parent="."]
+mouse_filter = 0
+visible = false
+offset_left = 356.0
+offset_top = 226.0
+offset_right = 796.0
+offset_bottom = 422.0
+
+[node name="Margin" type="MarginContainer" parent="ResultPanel"]
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="ResultPanel/Margin"]
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="ResultPanel/Margin/VBox"]
+text = "MISSION COMPLETE"
+horizontal_alignment = 1
+
+[node name="Message" type="Label" parent="ResultPanel/Margin/VBox"]
+text = "Evidence secured."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Retry" type="Button" parent="ResultPanel/Margin/VBox"]
+text = "Retry Mission"

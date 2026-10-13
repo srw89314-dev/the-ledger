@@ -1,6 +1,7 @@
 extends SceneTree
 
 var failures: Array[String] = []
+var fixtures: Array[Node] = []
 
 
 func _init() -> void:
@@ -15,6 +16,10 @@ func _run() -> void:
 	_test_evidence_and_extraction()
 	_test_knockback_collision()
 
+	for fixture in fixtures:
+		fixture.free()
+	fixtures.clear()
+
 	if failures.is_empty():
 		print("BattleGrid tests passed.")
 		quit(0)
@@ -27,12 +32,14 @@ func _run() -> void:
 
 func _new_grid(size: Vector2i = Vector2i(5, 5)) -> BattleGrid:
 	var grid := BattleGrid.new()
+	fixtures.append(grid)
 	grid.configure(size.x, size.y)
 	return grid
 
 
 func _new_unit(faction: String = "crew", movement: int = 4) -> BattleUnit:
 	var unit := BattleUnit.new()
+	fixtures.append(unit)
 	unit.faction = faction
 	unit.base_mov = movement
 	unit.initialize_stats()

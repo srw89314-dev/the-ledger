@@ -1,0 +1,514 @@
+{
+  "missions": [
+    {
+      "width": 12,
+      "height": 10,
+      "crew": [
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          1,
+          6
+        ]
+      ],
+      "extraction": [
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          9
+        ]
+      ],
+      "id": "first_contact",
+      "title": "First Contact \u2014 Calloway Records Annex",
+      "required": [
+        "EVIDENCE_A"
+      ],
+      "evidence": [
+        {
+          "pos": [
+            9,
+            1
+          ],
+          "id": "EVIDENCE_A",
+          "label": "Freight manifest"
+        }
+      ],
+      "blocked": [
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          8,
+          7
+        ]
+      ],
+      "difficult": [
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "half_cover": [
+        [
+          4,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          9,
+          5
+        ]
+      ],
+      "full_cover": [
+        [
+          7,
+          2
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          5
+        ]
+      ],
+      "enemies": [
+        {
+          "id": "csd_1",
+          "name": "CSD Patrol",
+          "pos": [
+            7,
+            5
+          ],
+          "speed": 22
+        },
+        {
+          "id": "csd_2",
+          "name": "CSD Patrol",
+          "pos": [
+            9,
+            3
+          ],
+          "speed": 20
+        },
+        {
+          "id": "csd_3",
+          "name": "CSD Watch",
+          "pos": [
+            10,
+            6
+          ],
+          "speed": 18
+        }
+      ],
+      "pressure_round": 0
+    },
+    {
+      "width": 12,
+      "height": 10,
+      "crew": [
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          1,
+          6
+        ]
+      ],
+      "extraction": [
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          9
+        ]
+      ],
+      "id": "evidence_trail",
+      "title": "The Evidence Trail \u2014 Routing Office",
+      "required": [
+        "LEDGER_COPY"
+      ],
+      "evidence": [
+        {
+          "pos": [
+            10,
+            2
+          ],
+          "id": "LEDGER_COPY",
+          "label": "Routing ledger"
+        },
+        {
+          "pos": [
+            5,
+            1
+          ],
+          "id": "ROUTING_LIST",
+          "label": "Optional payroll archive"
+        }
+      ],
+      "blocked": [
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          6
+        ]
+      ],
+      "difficult": [
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          8,
+          3
+        ]
+      ],
+      "half_cover": [
+        [
+          3,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          10,
+          5
+        ]
+      ],
+      "full_cover": [
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "enemies": [
+        {
+          "id": "csd_1",
+          "name": "CSD Courier Guard",
+          "pos": [
+            6,
+            5
+          ],
+          "speed": 22
+        },
+        {
+          "id": "marksman_1",
+          "name": "CSD Marksman",
+          "pos": [
+            9,
+            4
+          ],
+          "speed": 23,
+          "role": "marksman"
+        },
+        {
+          "id": "csd_2",
+          "name": "CSD Archive Guard",
+          "pos": [
+            10,
+            1
+          ],
+          "speed": 20
+        },
+        {
+          "id": "csd_3",
+          "name": "CSD Sweep",
+          "pos": [
+            6,
+            1
+          ],
+          "speed": 18
+        }
+      ],
+      "pressure_round": 7
+    },
+    {
+      "width": 12,
+      "height": 10,
+      "crew": [
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          1,
+          6
+        ]
+      ],
+      "extraction": [
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          9
+        ]
+      ],
+      "id": "breaking_point",
+      "title": "The Breaking Point \u2014 Transfer Yard",
+      "required": [
+        "TRANSFER_KEY"
+      ],
+      "evidence": [
+        {
+          "pos": [
+            10,
+            1
+          ],
+          "id": "TRANSFER_KEY",
+          "label": "Transfer authorization"
+        },
+        {
+          "pos": [
+            8,
+            4
+          ],
+          "id": "WITNESS",
+          "label": "Rescue detained dispatcher"
+        },
+        {
+          "pos": [
+            4,
+            1
+          ],
+          "id": "BOARD_MINUTES",
+          "label": "Optional board minutes"
+        }
+      ],
+      "blocked": [
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          7
+        ]
+      ],
+      "difficult": [
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "half_cover": [
+        [
+          3,
+          5
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          10,
+          3
+        ]
+      ],
+      "full_cover": [
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "enemies": [
+        {
+          "id": "csd_1",
+          "name": "Yard Enforcer",
+          "pos": [
+            7,
+            5
+          ],
+          "speed": 21
+        },
+        {
+          "id": "marksman_1",
+          "name": "Tower Marksman",
+          "pos": [
+            9,
+            3
+          ],
+          "speed": 23,
+          "role": "marksman"
+        },
+        {
+          "id": "csd_2",
+          "name": "Transfer Guard",
+          "pos": [
+            10,
+            2
+          ],
+          "speed": 20
+        },
+        {
+          "id": "csd_3",
+          "name": "Escort Guard",
+          "pos": [
+            8,
+            5
+          ],
+          "speed": 19
+        },
+        {
+          "id": "vane",
+          "name": "Silas Vane",
+          "pos": [
+            10,
+            4
+          ],
+          "speed": 24,
+          "role": "leader",
+          "hp": 115
+        }
+      ],
+      "pressure_round": 6
+    }
+  ]
+}

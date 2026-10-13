@@ -1,3 +1,5 @@
+> **Current Chapter One build (October 13, 2026):** A connected three-mission development build is implemented and validated in Godot 4.7.1. See [Current Chapter One build](docs/CHAPTER_ONE_STATUS.md) for actual status, test evidence and remaining acceptance work. The older demo milestones below predate this integration.
+
 # The Ledger
 
 The Ledger is a single-player, turn-based tactical RPG built in Godot 4.7. It combines isometric, grid-based combat with a modern organized-crime story.

@@ -21,6 +21,13 @@ config/icon="res://icon.svg"
 GameManager="*res://autoload/GameManager.gd"
 GameData="*res://autoload/GameData.gd"
 DialogueManager="*res://autoload/DialogueManager.gd"
+ChapterCampaign="*res://autoload/ChapterCampaign.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=800
+window/stretch/mode="canvas_items"
 
 [rendering]
 

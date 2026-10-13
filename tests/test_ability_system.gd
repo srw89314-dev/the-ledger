@@ -1,6 +1,7 @@
 extends SceneTree
 
 var failures: Array[String] = []
+var fixtures: Array[Node] = []
 
 
 func _init() -> void:
@@ -12,6 +13,10 @@ func _run() -> void:
 	_test_out_of_range_does_not_spend_grit()
 	_test_line_of_sight_does_not_spend_grit()
 	_test_valid_attack_spends_grit_and_sets_cooldown()
+
+	for fixture in fixtures:
+		fixture.free()
+	fixtures.clear()
 
 	if failures.is_empty():
 		print("AbilitySystem tests passed.")
@@ -25,6 +30,7 @@ func _run() -> void:
 
 func _unit(faction: String, position: Vector2i) -> BattleUnit:
 	var unit := BattleUnit.new()
+	fixtures.append(unit)
 	unit.faction = faction
 	unit.base_aim = 100
 	unit.initialize_stats()
@@ -48,6 +54,7 @@ func _ability() -> Ability:
 
 func _grid() -> BattleGrid:
 	var grid := BattleGrid.new()
+	fixtures.append(grid)
 	grid.configure(6, 6)
 	return grid
 

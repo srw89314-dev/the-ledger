@@ -1,0 +1,141 @@
+[
+  {
+    "id": "knox",
+    "category": "allies",
+    "name": "Beckett \"Knox\" Willis",
+    "subtitle": "Crew Leader",
+    "affiliation": "Willis Organization",
+    "status": "Active",
+    "portrait": "res://assets/portraits/knox_portrait.svg",
+    "unlocked": true,
+    "summary": "Founder and leader of the crew currently moving against Calloway Industrial Holdings.",
+    "notes": [
+      "Balanced tactical leader.",
+      "Current prototype combat role: Enforcer.",
+      "Full biography remains intentionally unfinalized."
+    ]
+  },
+  {
+    "id": "vic",
+    "category": "allies",
+    "name": "Vic",
+    "subtitle": "Sharpshooter",
+    "affiliation": "Willis Organization",
+    "status": "Active",
+    "portrait": "res://assets/portraits/vic_portrait.svg",
+    "unlocked": true,
+    "summary": "A trusted member of Knox's crew with a precision-combat specialty.",
+    "notes": [
+      "Prototype role: Sharpshooter.",
+      "Long-range specialist.",
+      "Full biography and relationship history remain open story work."
+    ]
+  },
+  {
+    "id": "dom",
+    "category": "allies",
+    "name": "Dom",
+    "subtitle": "Breacher",
+    "affiliation": "Willis Organization",
+    "status": "Active",
+    "portrait": "res://assets/portraits/dom_portrait.svg",
+    "unlocked": true,
+    "summary": "The crew's durable close-range specialist and breaching presence.",
+    "notes": [
+      "Prototype role: Breacher.",
+      "Highest current HP and DEF among the demo crew.",
+      "Full biography and relationship history remain open story work."
+    ]
+  },
+  {
+    "id": "reyes",
+    "category": "contacts",
+    "name": "Reyes",
+    "subtitle": "Contact",
+    "affiliation": "Unknown",
+    "status": "Active",
+    "portrait": "res://assets/portraits/reyes_unknown.svg",
+    "unlocked": true,
+    "summary": "A contact who claims to be able to put evidence before an uncorrupted judge.",
+    "notes": [
+      "Exact profession and relationship to Knox are not yet confirmed.",
+      "Potential recurring importance remains open story work."
+    ]
+  },
+  {
+    "id": "csd",
+    "category": "enemies",
+    "name": "CSD Personnel",
+    "subtitle": "Security Opposition",
+    "affiliation": "CSD",
+    "status": "Hostile",
+    "portrait": "res://assets/portraits/csd_unknown.svg",
+    "unlocked": true,
+    "summary": "Security personnel currently operating against Knox's crew in the Calloway Records Annex.",
+    "notes": [
+      "Rank-and-file personnel remain generic.",
+      "Named supervisors, officers, and bosses will receive individual dossiers.",
+      "The full meaning and structure of CSD are not yet confirmed."
+    ]
+  },
+  {
+    "id": "csd_supervisor_unknown",
+    "category": "enemies",
+    "name": "CSD Field Supervisor",
+    "subtitle": "Identity Unknown",
+    "affiliation": "CSD",
+    "status": "Unknown",
+    "portrait": "res://assets/portraits/csd_unknown.svg",
+    "unlocked": false,
+    "summary": "Insufficient intelligence.",
+    "notes": []
+  },
+  {
+    "id": "calloway",
+    "category": "organizations",
+    "name": "Calloway Industrial Holdings",
+    "subtitle": "Corporate Power",
+    "affiliation": "Calloway",
+    "status": "Hostile",
+    "portrait": "",
+    "unlocked": true,
+    "summary": "The central corporate power Knox's crew is attempting to expose through evidence and leverage.",
+    "notes": [
+      "Institutional corruption prevents ordinary channels from resolving the threat.",
+      "Leadership structure and specific crimes remain story work.",
+      "The Records Annex is the crew's current evidence target."
+    ]
+  },
+  {
+    "id": "willis_org",
+    "category": "organizations",
+    "name": "Willis Organization",
+    "subtitle": "Family / Crew",
+    "affiliation": "Willis",
+    "status": "Active",
+    "portrait": "",
+    "unlocked": true,
+    "summary": "Knox's sophisticated family and professional network.",
+    "notes": [
+      "The organization is disciplined, intelligent, and relationship-driven.",
+      "Final family structure, businesses, and hierarchy remain open story work."
+    ]
+  },
+  {
+    "id": "vane",
+    "category": "enemies",
+    "name": "Silas Vane",
+    "subtitle": "Calloway Security Lieutenant",
+    "affiliation": "Calloway / CSD",
+    "status": "Hostile",
+    "portrait": "res://assets/portraits/vane_portrait.svg",
+    "unlocked": false,
+    "summary": "The immaculately dressed officer coordinating the transfer-yard disposal operation. He treats witnesses and records as liabilities to be moved off the books.",
+    "notes": [
+      "Introduced through the routing archive in Chapter One.",
+      "Uses marksmen and a delayed response detail to contest the yard.",
+      "Recovering evidence and extracting remain the objective; defeating Vane is optional.",
+      "Development vector portrait; final production art pending."
+    ]
+  }
+]

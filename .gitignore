@@ -18,3 +18,8 @@ Thumbs.db
 
 # Claude Code local settings (personal, not shared)
 .claude/settings.local.json
+
+# Generated Python caches and Godot import sidecars.
+__pycache__/
+*.pyc
+*.import

@@ -20,11 +20,15 @@ The protagonist and crew leader. Current prototype statistics and dialogue exist
 
 ### Vic
 
-A demo crew member. Mechanical prototype values exist. Character identity, relationships, and voice require creative definition.
+A demo crew member. Character identity, relationships, and voice require creative definition.
+
+Current playable-prototype combat role: **Sharpshooter**. This is a mechanical role for testing long-range tactics and is not locked story canon yet.
 
 ### Dom
 
-A demo crew member. Mechanical prototype values exist. Character identity, relationships, and voice require creative definition.
+A demo crew member. Character identity, relationships, and voice require creative definition.
+
+Current playable-prototype combat role: **Breacher**. Dom is the crew's bruiser/tank test role: highest HP and DEF, slower movement/initiative, lower accuracy, and a short-range Breach Shot that ignores cover and knocks targets back. This is a mechanical role for prototype testing and is not locked story canon yet.
 
 ### Reyes
 
@@ -56,7 +60,7 @@ Recovered demo material uses CSD agents as tactical opposition. The full name, e
 - Reyes identity and ongoing importance
 - Meaning and structure of CSD
 - Calloway leadership and crimes
-- Demo location
+- Demo location — working vertical-slice location is Calloway Records Annex; final story canon remains adjustable
 - Exact evidence being recovered
 - Consequences of success and failure
 - Nolan Cross reference found in the recovered post-demo roadmap

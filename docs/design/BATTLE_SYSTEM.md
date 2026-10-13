@@ -6,9 +6,22 @@ Turn order is sorted by SPD from highest to lowest at the start of each round.
 
 A normal unit turn allows:
 
-1. Movement, including choosing not to move.
+1. One explicit Move command, which may be used before or after the action.
 2. One non-reaction action.
-3. End turn.
+3. Wait to end the turn.
+
+The playable command menu is modeled after classic tactical-RPG command flow:
+
+- Move
+- Attack
+- Skills
+- Item
+- Interact
+- Wait
+
+Attack is always the unit's normal weapon attack. Skills are chosen separately from a skill submenu and may spend GRIT. Item is present in the interface before inventory content is implemented so the final command structure is established early.
+
+When Attack or a Skill enters target mode, the battlefield shows the full geometric min/max range for that ability. Tiles containing currently valid targets are emphasized more strongly. Cancelling or changing commands clears the preview.
 
 The interface must never offer actions that the unit cannot legally perform.
 
