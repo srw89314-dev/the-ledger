@@ -59,6 +59,21 @@ Headless tests use the actual engine and production gameplay commands; they do n
 - Guarded campaign transitions and duplicate payouts; validated save snapshots before assignment.
 - Prevented finale management screens from exposing deployment or overwriting the saved ending.
 
+## Windows development package
+
+Matching Godot 4.7.1 Windows x64 debug template exported successfully. `export_presets.cfg` includes bundled mission/dialogue/dossier/shop JSON and excludes test/documentation sources. The exported pack boots and instantiates all three maps under Linux Godot. Export and pack-check logs are preserved beside the test logs.
+
+Package: `TheLedger-ChapterOne-Windows.zip` (34,568,999 bytes), containing `TheLedger.exe`, `TheLedger.pck`, and `README.txt`.
+SHA-256: `590731341dadbfc0156d6c8daaff2229ea61f00cad49a2156d23a3c67486cc7e`.
+
+To test: extract the ZIP to a folder on Windows; keep the EXE and PCK together; open `TheLedger.exe`; click New Game. Godot installation is not required for this package. No Windows execution was performed in this Linux environment. This unsigned development package has not been commercially released.
+
+Reproduce after installing the matching export templates:
+
+```bash
+godot --headless --path . --export-debug "Windows Desktop" build/windows/TheLedger.exe
+```
+
 ## Current acceptance limits
 
 This is a complete connected **playable development build**, with functional chapter content and automated end-to-end validation. It is not final production art or a commercial release.
